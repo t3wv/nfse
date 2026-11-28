@@ -9,11 +9,9 @@ import java.util.List;
 
 @Root(name = "IBSCBS")
 public class NFSeSefinNacionalInfoIBSCBS {
-    @Element(name="finNFSe")
-    protected NFSeSefinNacionalInfoIBSCBSFinNFSe finNFSe;
     @Element(name="indFinal", required = false)
     protected Boolean indFinal;
-    @Element(name="cIndOp")
+    @Element(name="cIndOp", required = false)
     protected String cIndOp;
     @Element(name="tpOper", required = false)
     protected NFSeSefinNacionalInfoIBSCBSTpOper tpOper;
@@ -22,36 +20,26 @@ public class NFSeSefinNacionalInfoIBSCBS {
     protected ArrayList<String> gRefNFSe;
     @Element(name="tpEnteGov", required = false)
     protected NFSeSefinNacionalInfoIBSCBSTpEnteGov tpEnteGov;
-    @Element(name="indDest")
+    // Até o release 1 da NT 009 indDest e dest ficavam aqui; desde o release 2 (XSD de 24/11/2026)
+    // ficam em infDPS. Os campos ficam só para ler NFS-e anteriores: o XSD atual recusa a DPS que os
+    // trouxer neste grupo.
+    @Deprecated
+    @Element(name="indDest", required = false)
     protected NFSeSefinNacionalInfoIBSCBSIndDest indDest;
+    @Deprecated
     @Element(name="dest", required = false)
     protected NFSeSefinNacionalInfoIBSCBSInfoDest dest;
     @Element(name="imovel", required = false)
     protected NFSeSefinNacionalInfoIBSCBSInfoImovel imovel;
+    @ElementList(name="bensMoveis", entry = "bensMoveis", inline = true, required = false)
+    protected List<NFSeSefinNacionalInfoIBSCBSBensMoveis> bensMoveis;
+    @Element(name="condominios", required = false)
+    protected NFSeSefinNacionalInfoIBSCBSCondominios condominios;
     @Element(name="valores")
     protected NFSeSefinNacionalInfoIBSCBSInfoValoresIBSCBS valores;
 
-    public NFSeSefinNacionalInfoIBSCBS() {
-        this.finNFSe = NFSeSefinNacionalInfoIBSCBSFinNFSe.REGULAR;
-    }
 
-    /**
-     * Indicador da finalidade da emissão de NFS-e
-     * @return finNFSe
-     */
-    public NFSeSefinNacionalInfoIBSCBSFinNFSe getFinNFSe() {
-        return finNFSe;
-    }
 
-    /**
-     * Indicador da finalidade da emissão de NFS-e
-     * @param finNFSe the finNFSe to set
-     * @return NFSeSefinNacionalInfoIBSCBS
-     */
-    public NFSeSefinNacionalInfoIBSCBS setFinNFSe(NFSeSefinNacionalInfoIBSCBSFinNFSe finNFSe) {
-        this.finNFSe = finNFSe;
-        return this;
-    }
 
     /**
      * Indica operação de uso ou consumo pessoal (art. 57)
@@ -121,7 +109,8 @@ public class NFSeSefinNacionalInfoIBSCBS {
      * @return NFSeSefinNacionalInfoIBSCBS
      */
     public NFSeSefinNacionalInfoIBSCBS setgRefNFSe(List<String> gRefNFSe) {
-        this.gRefNFSe = gRefNFSe == null ? null : new ArrayList<>(gRefNFSe);
+        // Lista vazia vira null: <gRefNFSe/> sem refNFSe nao passa no XSD.
+        this.gRefNFSe = gRefNFSe == null || gRefNFSe.isEmpty() ? null : new ArrayList<>(gRefNFSe);
         return this;
     }
 
@@ -148,6 +137,7 @@ public class NFSeSefinNacionalInfoIBSCBS {
      * A respeito do Destinatário dos serviços
      * @return indDest
      */
+    @Deprecated
     public NFSeSefinNacionalInfoIBSCBSIndDest getIndDest() {
         return indDest;
     }
@@ -158,6 +148,7 @@ public class NFSeSefinNacionalInfoIBSCBS {
      * @param indDest
      * @return NFSeSefinNacionalInfoIBSCBS
      */
+    @Deprecated
     public NFSeSefinNacionalInfoIBSCBS setIndDest(NFSeSefinNacionalInfoIBSCBSIndDest indDest) {
         this.indDest = indDest;
         return this;
@@ -167,6 +158,7 @@ public class NFSeSefinNacionalInfoIBSCBS {
      * Dados do destinatário dos serviços
      * @return dest
      */
+    @Deprecated
     public NFSeSefinNacionalInfoIBSCBSInfoDest getDest() {
         return dest;
     }
@@ -176,6 +168,7 @@ public class NFSeSefinNacionalInfoIBSCBS {
      * @param dest
      * @return NFSeSefinNacionalInfoIBSCBS
      */
+    @Deprecated
     public NFSeSefinNacionalInfoIBSCBS setDest(NFSeSefinNacionalInfoIBSCBSInfoDest dest) {
         this.dest = dest;
         return this;
@@ -200,6 +193,37 @@ public class NFSeSefinNacionalInfoIBSCBS {
     }
 
     /**
+     * Grupo de informações de bens móveis (NCM) no fornecimento (até 1.000 registros)
+     * @return bensMoveis
+     */
+    public List<NFSeSefinNacionalInfoIBSCBSBensMoveis> getBensMoveis() {
+        return bensMoveis;
+    }
+
+    /**
+     * Grupo de informações de bens móveis (NCM) no fornecimento (até 1.000 registros)
+     * @param bensMoveis
+     * @return NFSeSefinNacionalInfoIBSCBS
+     */
+    public NFSeSefinNacionalInfoIBSCBS setBensMoveis(List<NFSeSefinNacionalInfoIBSCBSBensMoveis> bensMoveis) {
+        this.bensMoveis = bensMoveis;
+        return this;
+    }
+
+    /**
+     * Grupo de informações das operações de condomínios (só para o subitem 99.05 do cTribNac)
+     * @return condominios
+     */
+    public NFSeSefinNacionalInfoIBSCBSCondominios getCondominios() {
+        return condominios;
+    }
+
+    public NFSeSefinNacionalInfoIBSCBS setCondominios(NFSeSefinNacionalInfoIBSCBSCondominios condominios) {
+        this.condominios = condominios;
+        return this;
+    }
+
+    /**
      * Grupo de informações relativas aos valores do serviço prestado para IBS e CBS
      * @return
      */
@@ -220,8 +244,7 @@ public class NFSeSefinNacionalInfoIBSCBS {
     @Override
     public String toString() {
         return "NFSeSefinNacionalInfoIBSCBS{" +
-                "finNFSe=" + finNFSe +
-                ", indFinal=" + indFinal +
+                "indFinal=" + indFinal +
                 ", cIndOp='" + cIndOp + '\'' +
                 ", tpOper=" + tpOper +
                 ", gRefNFSe='" + gRefNFSe + '\'' +
@@ -229,6 +252,7 @@ public class NFSeSefinNacionalInfoIBSCBS {
                 ", indDest=" + indDest +
                 ", dest=" + dest +
                 ", imovel=" + imovel +
+                ", bensMoveis=" + bensMoveis +
                 ", valores=" + valores +
                 '}';
     }
