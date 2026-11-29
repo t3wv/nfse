@@ -61,12 +61,15 @@ public class NFSeChaveAcessoNFSeTest {
         Assertions.assertThrows(IllegalArgumentException.class, () -> NFSeUtils.normalizarChaveAcessoNFSe("123"));
         Assertions.assertThrows(IllegalArgumentException.class, () -> NFSeUtils.normalizarChaveAcessoNFSe(CHAVE_NUMERICA + "1"));
         Assertions.assertThrows(IllegalArgumentException.class, () -> NFSeUtils.normalizarChaveAcessoNFSe("ABC" + CHAVE_NUMERICA));
+        //prefixo com a chave faltando uma posição: o "E" de "NFSe" não pode completar a chave
+        Assertions.assertThrows(IllegalArgumentException.class, () -> NFSeUtils.normalizarChaveAcessoNFSe("NFSe" + CHAVE_NUMERICA.substring(0, 49)));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> NFSeUtils.normalizarChaveAcessoNFSe("nfse" + CHAVE_RELEASE_3.substring(1)));
         Assertions.assertThrows(IllegalArgumentException.class, () -> NFSeUtils.normalizarChaveAcessoNFSe(CHAVE_NUMERICA.substring(1) + "Ç"));
         //caractere que vira letra ao passar para maiúsculas também é recusado
         Assertions.assertThrows(IllegalArgumentException.class, () -> NFSeUtils.normalizarChaveAcessoNFSe(CHAVE_NUMERICA.substring(0, 49) + "ß"));
         Assertions.assertThrows(IllegalArgumentException.class, () -> NFSeUtils.normalizarChaveAcessoNFSe(CHAVE_NUMERICA.substring(0, 49) + "ı"));
         //caractere inválido no meio é recusado, não apagado
-        Assertions.assertThrows(IllegalArgumentException.class, () -> NFSeUtils.normalizarChaveAcessoNFSe(CHAVE_NUMERICA + "Ç"));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> NFSeUtils.normalizarChaveAcessoNFSe(CHAVE_NUMERICA.substring(0, 25) + "Ç" + CHAVE_NUMERICA.substring(25)));
         Assertions.assertThrows(IllegalArgumentException.class, () -> NFSeUtils.normalizarChaveAcessoNFSe(CHAVE_NUMERICA.substring(0, 20) + "_" + CHAVE_NUMERICA.substring(20)));
     }
 }

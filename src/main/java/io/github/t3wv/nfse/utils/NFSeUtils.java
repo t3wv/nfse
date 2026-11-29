@@ -127,7 +127,9 @@ public abstract class NFSeUtils {
         //tira só separadores (inclusive espaço não separável): caractere inválido é recusado, não apagado
         final var chave = StringUtils.defaultString(chaveAcesso)
                 .replaceAll("[\\p{Z}\\p{Cf}\\s.\\-/]", "")
-                .replaceFirst("(?i)^NFSE?(?=[0-9A-Za-z]{50}$)", "");
+                //o código do município abre a chave, então o prefixo só sai se vier um dígito depois dele:
+                //sem isso, "NFSe" + 49 posições viraria "E" + 49 e passaria como chave válida
+                .replaceFirst("(?i)^NFSE?(?=[0-9][0-9A-Za-z]{49}$)", "");
         //confere antes de passar para maiúsculas (toUpperCase transforma ß em SS e ı em I). Não confere
         //posição: a NT 009 com o leiaute da chave do release 3 ainda não saiu, e a chave vem da SEFIN
         if (!chave.matches("[0-9A-Za-z]{50}")) {
