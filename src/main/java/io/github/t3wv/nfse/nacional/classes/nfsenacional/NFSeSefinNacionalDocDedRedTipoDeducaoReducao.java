@@ -10,6 +10,7 @@ public enum NFSeSefinNacionalDocDedRedTipoDeducaoReducao {
     REPASSE_PLANO_SAUDE("6", "Repasse plano de saúde"),
     SERVICOS("7", "Serviços"),
     SUBEMPREITADA("8", "Subempreitada de mão de obra"),
+    PROFISSIONAL_PARCEIRO("9", "Profissional parceiro"),
     OUTRAS("99", "Outras deduções");
 
     private final String codigo;
