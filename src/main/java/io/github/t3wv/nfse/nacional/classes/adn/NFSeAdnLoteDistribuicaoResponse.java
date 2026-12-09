@@ -27,6 +27,10 @@ public class NFSeAdnLoteDistribuicaoResponse {
     @JsonProperty("loteDFe")
     private List<NFSeAdnDocumentoDistribuido> loteDFe;
 
+    /** Só na consulta {@code /DFe/PrimeiroNSU/{data}}. */
+    @JsonProperty("primeiroNSU")
+    private Long primeiroNSU;
+
     @JsonProperty("alertas")
     private List<NFSeSefinNacionalMensagemProcessamento> alertas;
 
@@ -41,6 +45,19 @@ public class NFSeAdnLoteDistribuicaoResponse {
 
     @JsonProperty("dataHoraProcessamento")
     private ZonedDateTime dataHoraProcessamento;
+
+    /**
+     * Primeiro NSU gerado para o contribuinte na data consultada; só vem na consulta
+     * {@code /DFe/PrimeiroNSU/{data}} com {@link NFSeAdnStatusProcessamento#DOCUMENTOS_LOCALIZADOS}.
+     */
+    public Long getPrimeiroNSU() {
+        return primeiroNSU;
+    }
+
+    public NFSeAdnLoteDistribuicaoResponse setPrimeiroNSU(Long primeiroNSU) {
+        this.primeiroNSU = primeiroNSU;
+        return this;
+    }
 
     public NFSeAdnStatusProcessamento getStatusProcessamento() {
         return statusProcessamento;

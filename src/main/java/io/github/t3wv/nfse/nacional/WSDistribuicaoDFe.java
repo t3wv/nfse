@@ -12,6 +12,9 @@ import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Objects;
 
 /**
  * Distribuição de DF-e do ADN (Ambiente de Dados Nacional) — o serviço que entrega ao contribuinte
@@ -89,6 +92,24 @@ public class WSDistribuicaoDFe implements NFSeLogger {
      */
     public NFSeAdnLoteDistribuicaoResponse consultarDFePorNsu(final long nsu, final String cnpjConsulta) throws Exception {
         return this.consultarDFe(nsu, cnpjConsulta, false);
+    }
+
+    /**
+     * Primeiro NSU gerado para o contribuinte numa data ({@code GET /DFe/PrimeiroNSU/{data}}), para começar ou
+     * retomar a distribuição a partir de um dia sem varrer desde o NSU 0.
+     *
+     * <p>A data é a de <b>geração do NSU</b> (quando o documento ficou disponível para distribuição), que costuma, mas
+     * não precisa, coincidir com a emissão: uma nota enviada com atraso tem emissão anterior à geração do NSU.
+     *
+     * @param data data de geração do NSU
+     * @return {@link NFSeAdnLoteDistribuicaoResponse} com o NSU em {@link NFSeAdnLoteDistribuicaoResponse#getPrimeiroNSU()}
+     * ({@code DOCUMENTOS_LOCALIZADOS}), {@code NENHUM_DOCUMENTO_LOCALIZADO} (HTTP 404) quando não há documento na data, ou
+     * {@code REJEICAO} (HTTP 400) com o detalhamento em {@code Erros}.
+     * @throws Exception Se ocorrer um erro durante a requisição ou no processamento da resposta.
+     */
+    public NFSeAdnLoteDistribuicaoResponse consultarPrimeiroNSU(final LocalDate data) throws Exception {
+        Objects.requireNonNull(data, "Data de geração do NSU é obrigatória");
+        return this.executarConsulta(new URI("%s/DFe/PrimeiroNSU/%s".formatted(this.getUrlBase(), data.format(DateTimeFormatter.ISO_LOCAL_DATE))));
     }
 
     /**
