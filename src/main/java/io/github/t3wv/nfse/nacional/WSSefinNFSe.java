@@ -27,7 +27,22 @@ public class WSSefinNFSe implements NFSeLogger {
     /** XSD da DPS validado antes do envio: leiaute 1.02 (NT SE/CGNFS-e 009), pacote oficial de 08/12/2026 */
     public static final String XSD_DPS = "NFSeNacional_nfse-esquemas_xsd-v1-02-20261208/DPS_v1.02.xsd";
 
-    public static final String URL_BASE_PRODUCAO = "https://sefin.nfse.gov.br/sefinnacional";
+    /**
+     * Produção, ambiente 2 da Sefin Nacional: aceita só documentos no leiaute 1.02 (NT 009), que é o leiaute que esta
+     * biblioteca gera. Em operação desde 08/12/2026, em paralelo ao ambiente 1. O swagger (/v2/swagger/docs/v1) tem os
+     * mesmos caminhos do ambiente 1 (/nfse, /nfse/{chave}/eventos, /dps/{id}), só com a base /v2.
+     */
+    public static final String URL_BASE_PRODUCAO = "https://sefin.nfse.gov.br/v2";
+    /**
+     * Produção, ambiente 1 da Sefin Nacional: leiaute 1.01 (NT 004 + NT 007), mantido durante a transição para o 1.02.
+     * Não aceita a DPS gerada por esta biblioteca. Eventos de NFS-e emitidas no 1.01 podem precisar deste endpoint
+     * (o ambiente 2 "apoia exclusivamente documentos na versão 1.02"); o swagger não esclarece.
+     */
+    public static final String URL_BASE_PRODUCAO_LEIAUTE_101 = "https://sefin.nfse.gov.br/sefinnacional";
+    /**
+     * Produção restrita (homologação): endpoint único, sem ambiente 2 (/v2 responde 404); a release 3 da NT 009 está
+     * nele desde 07/12/2026.
+     */
     public static final String URL_BASE_HOMOLOGACAO = "https://sefin.producaorestrita.nfse.gov.br/sefinnacional";
     private static final String URL_PRODUCAO_NFSE = URL_BASE_PRODUCAO + "/nfse";
     private static final String URL_HOMOLOGACAO_NFSE = URL_BASE_HOMOLOGACAO + "/nfse";
