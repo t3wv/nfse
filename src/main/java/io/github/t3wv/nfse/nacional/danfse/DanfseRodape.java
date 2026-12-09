@@ -84,8 +84,12 @@ final class DanfseRodape {
      * Inscrições imobiliárias das unidades do imóvel (gUnidImob, NT 009), separadas por vírgula; null se não houver.
      */
     private static String inscricoesDoImovel(final NFSeSefinNacionalInfoIBSCBSInfoImovel imovel) {
-        if (imovel == null || imovel.getgUnidImob() == null) {
+        if (imovel == null) {
             return null;
+        }
+        if (imovel.getgUnidImob() == null) {
+            // NFS-e do leiaute 1.01: inscImobFisc direto no imovel
+            return imovel.getInscImobFiscLeiaute101();
         }
         final var inscricoes = imovel.getgUnidImob().stream()
                 .filter(Objects::nonNull)
