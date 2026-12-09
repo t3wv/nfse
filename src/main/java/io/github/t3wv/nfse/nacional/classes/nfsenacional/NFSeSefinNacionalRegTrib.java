@@ -59,9 +59,13 @@ public class NFSeSefinNacionalRegTrib {
     /**
      * Regime de apuração do IBS e da CBS (regApIBSCBSSN, NT SE/CGNFS-e 009, item 2.4), para prestador optante
      * pelo Simples Nacional ou com opção pendente. Fica fora dos XSD de produção restrita até o de 24/11/2026: só vale a partir do release 4 da plataforma.
+     * <p>
+     * Não está no XSD oficial 1.02 (08/12/2026): preenchido, a DPS é recusada na validação local antes do envio. Não usar
+     * até o XSD do release 4.
      *
      * @param regimeApuracaoIBSCBSSimplesNacional Regime de apuração do IBS e da CBS pelo Simples Nacional
      */
+    @Deprecated
     public NFSeSefinNacionalRegTrib setRegimeApuracaoIBSCBSSimplesNacional(NFSeSefinNacionalRegimeTributarioApuracaoIBSCBSSimples regimeApuracaoIBSCBSSimplesNacional) {
         this.regimeApuracaoIBSCBSSimplesNacional = regimeApuracaoIBSCBSSimplesNacional;
         return this;
