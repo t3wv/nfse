@@ -4,6 +4,7 @@ import io.github.t3wv.nfse.NFSeConfig;
 import io.github.t3wv.nfse.NFSeLogger;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
+import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import org.xml.sax.InputSource;
 
@@ -90,7 +91,17 @@ public class NFSeAssinaturaDigital implements NFSeLogger {
             throw new IllegalStateException("Nao foi encontrada a assinatura do XML.");
         }
 
-        final DOMValidateContext validateContext = new DOMValidateContext(new NFSeKeySelector(), nodeList.item(0));
+        // a NFS-e tem duas assinaturas (a da DPS, aninhada no infNFSe, e a da Sefin sobre o infNFSe): todas precisam conferir
+        for (int i = 0; i < nodeList.getLength(); i++) {
+            if (!isAssinaturaValida(document, nodeList.item(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static boolean isAssinaturaValida(final Document document, final Node assinaturaNode) throws Exception {
+        final DOMValidateContext validateContext = new DOMValidateContext(new NFSeKeySelector(), assinaturaNode);
         for (final String tag : NFSeAssinaturaDigital.ELEMENTOS_ASSINAVEIS) {
             final NodeList elements = document.getElementsByTagName(tag);
             if (elements.getLength() > 0) {
