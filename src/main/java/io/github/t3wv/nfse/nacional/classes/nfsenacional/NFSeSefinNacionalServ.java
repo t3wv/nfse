@@ -24,8 +24,10 @@ public class NFSeSefinNacionalServ {
     protected NFSeSefinNacionalInfoCompl informacoesComplementares;
 
     // Leiaute 1.00: grupos sem equivalente no 1.01, mapeados só para leitura de NFS-e antigas
+    @Deprecated
     @Element(name = "lsadppu", required = false)
     protected NFSeSefinNacionalLocacaoSublocacao locacaoSublocacao;
+    @Deprecated
     @Element(name = "explRod", required = false)
     protected NFSeSefinNacionalExploracaoRodoviaria exploracaoRodoviaria;
 
@@ -91,26 +93,10 @@ public class NFSeSefinNacionalServ {
     }
 
     /**
-     * Somente leiaute 1.00. Não usar na emissão.
-     */
-    public NFSeSefinNacionalServ setLocacaoSublocacao(NFSeSefinNacionalLocacaoSublocacao value) {
-        this.locacaoSublocacao = value;
-        return this;
-    }
-
-    /**
      * @return Informações de pedágio; só preenchido em NFS-e do leiaute 1.00
      */
     public NFSeSefinNacionalExploracaoRodoviaria getExploracaoRodoviaria() {
         return exploracaoRodoviaria;
-    }
-
-    /**
-     * Somente leiaute 1.00. Não usar na emissão.
-     */
-    public NFSeSefinNacionalServ setExploracaoRodoviaria(NFSeSefinNacionalExploracaoRodoviaria value) {
-        this.exploracaoRodoviaria = value;
-        return this;
     }
 
 }
