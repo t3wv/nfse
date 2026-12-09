@@ -43,6 +43,9 @@ public class NFSeSefinNacionalInfNFSe {
     protected String numeroDFSe;
     @Element(name = "emit", required = true)
     protected NFSeSefinNacionalEmitente emitente;
+    // leiaute 1.02 (NT 009)
+    @Element(name = "emitRepres", required = false)
+    protected NFSeSefinNacionalEmitRepres emitenteRepresentante;
     @Element(name = "valores", required = true)
     protected NFSeSefinNacionalValoresNFSe valores;
     @Element(name = "xOutInf", required = false)
@@ -222,6 +225,20 @@ public class NFSeSefinNacionalInfNFSe {
 
     public NFSeSefinNacionalInfNFSe setEmitente(NFSeSefinNacionalEmitente emitente) {
         this.emitente = emitente;
+        return this;
+    }
+
+    /**
+     * Representante do emitente (leiaute 1.02): só vem quando a emissão foi feita por representação.
+     *
+     * @return emitRepres
+     */
+    public NFSeSefinNacionalEmitRepres getEmitenteRepresentante() {
+        return emitenteRepresentante;
+    }
+
+    public NFSeSefinNacionalInfNFSe setEmitenteRepresentante(NFSeSefinNacionalEmitRepres emitenteRepresentante) {
+        this.emitenteRepresentante = emitenteRepresentante;
         return this;
     }
 

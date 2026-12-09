@@ -18,6 +18,9 @@ public class NFSeSefinNacionalInfEvento {
     protected ZonedDateTime dataHoraProcessamento;
     @Element(name = "nDFSe")
     protected String numeroDFe;
+    // leiaute 1.02 (NT 009)
+    @Element(name = "emitRepres", required = false)
+    protected NFSeSefinNacionalEmitRepres emitenteRepresentante;
     @Element(name = "pedRegEvento")
     protected NFSeSefinNacionalPedRegEvt pedidoRegistroEvento;
     @Attribute(name = "Id")
@@ -65,6 +68,20 @@ public class NFSeSefinNacionalInfEvento {
 
     public NFSeSefinNacionalInfEvento setNumeroDFe(String numeroDFe) {
         this.numeroDFe = numeroDFe;
+        return this;
+    }
+
+    /**
+     * Representante do emitente (leiaute 1.02): só vem quando a emissão foi feita por representação.
+     *
+     * @return emitRepres
+     */
+    public NFSeSefinNacionalEmitRepres getEmitenteRepresentante() {
+        return emitenteRepresentante;
+    }
+
+    public NFSeSefinNacionalInfEvento setEmitenteRepresentante(NFSeSefinNacionalEmitRepres emitenteRepresentante) {
+        this.emitenteRepresentante = emitenteRepresentante;
         return this;
     }
 

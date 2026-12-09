@@ -14,6 +14,25 @@ class NFSeSefinNacionalLeiaute102LeituraTest {
     }
 
     @Test
+    void deveLerRepresentanteDoEmitente() throws Exception {
+        final var xml = NFSeSefinNacionalNFSeFixtures.XML_COMPLETA.replaceFirst("(?s)(</emit>)", """
+                $1
+                <emitRepres>
+                    <indRepresentacao>3</indRepresentacao>
+                    <CPF>12345678909</CPF>
+                </emitRepres>""");
+        final var representante = ler(xml).getInfNFSe().getEmitenteRepresentante();
+        Assertions.assertEquals(NFSeSefinNacionalEmitRepresIndicador.PROCURADOR, representante.getIndicadorRepresentacao());
+        Assertions.assertEquals("12345678909", representante.getCPF());
+        Assertions.assertNull(representante.getCNPJ());
+    }
+
+    @Test
+    void deveIgnorarRepresentanteQuandoAusente() throws Exception {
+        Assertions.assertNull(ler(NFSeSefinNacionalNFSeFixtures.XML_COMPLETA).getInfNFSe().getEmitenteRepresentante());
+    }
+
+    @Test
     void deveGravarDPSNaVersao102() throws Exception {
         final var nfse = ler(NFSeSefinNacionalNFSeFixtures.XML_MINIMA);
         final var dps = nfse.getInfNFSe().getDPS();
