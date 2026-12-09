@@ -16,6 +16,9 @@ public class NFSeSefinNacionalInfoValores {
     protected NFSeSefinNacionalVDescCondIncond valoresDescontosCondicionadosIncondicionados;
     @Element(name="vAjusteBC", required = false)
     protected NFSeSefinNacionalInfoAjusteBC valoresAjusteBaseCalculo;
+    // Leiaute 1.01, substituído no 1.02 (NT 009); mantido só para ler NFS-e/DPS 1.01 recebidas (ex.: distribuição do ADN).
+    @Element(name="vDedRed", required = false)
+    protected NFSeSefinNacionalInfoDedRed valoresDeducaoBaseCalculo;
     // opcional no XSD 1.02 (obrigatório até o 1.01)
     @Element(name="trib", required = false)
     protected NFSeSefinNacionalInfoTributacao tributos;
@@ -69,6 +72,14 @@ public class NFSeSefinNacionalInfoValores {
     public NFSeSefinNacionalInfoValores setValoresAjusteBaseCalculo(NFSeSefinNacionalInfoAjusteBC value) {
         this.valoresAjusteBaseCalculo = value;
         return this;
+    }
+
+    /**
+     * @return Dedução/redução da base de cálculo do ISSQN (vDedRed), só em DPS do leiaute 1.01; no 1.02 veja
+     * {@link #getValoresAjusteBaseCalculo()}
+     */
+    public NFSeSefinNacionalInfoDedRed getValoresDeducaoBaseCalculo() {
+        return valoresDeducaoBaseCalculo;
     }
 
     /**

@@ -15,6 +15,13 @@ public class NFSeSefinNacionalInfoIBSCBSInfoImovel {
     // Numa DPS nova sem ele, quem recusa é a SEFIN (a validação local em WSSefinNFSe é um assert).
     @Element(name = "cMun", required = false)
     protected String cMun;
+    // Leiaute 1.01, substituído no 1.02 (NT 009); mantido só para ler NFS-e/DPS 1.01 recebidas (ex.: distribuição do ADN).
+    @Element(name = "inscImobFisc", required = false)
+    protected String inscImobFiscLeiaute101;
+    @Element(name = "cCIB", required = false)
+    protected String cCIBLeiaute101;
+    @Element(name = "end", required = false)
+    protected NFSeSefinNacionalEnderObraEvento enderecoLeiaute101;
     @Element(name = "gLocacao", required = false)
     protected NFSeSefinNacionalInfoIBSCBSImovelLocacao gLocacao;
     @ElementList(name = "gUnidImob", entry = "gUnidImob", inline = true, required = false)
@@ -31,6 +38,27 @@ public class NFSeSefinNacionalInfoIBSCBSInfoImovel {
     public NFSeSefinNacionalInfoIBSCBSInfoImovel setcMun(String cMun) {
         this.cMun = cMun;
         return this;
+    }
+
+    /**
+     * @return Inscrição imobiliária fiscal, só em DPS do leiaute 1.01
+     */
+    public String getInscImobFiscLeiaute101() {
+        return inscImobFiscLeiaute101;
+    }
+
+    /**
+     * @return Código do Cadastro Imobiliário Brasileiro (CIB), só em DPS do leiaute 1.01
+     */
+    public String getcCIBLeiaute101() {
+        return cCIBLeiaute101;
+    }
+
+    /**
+     * @return Endereço do imóvel, só em DPS do leiaute 1.01
+     */
+    public NFSeSefinNacionalEnderObraEvento getEnderecoLeiaute101() {
+        return enderecoLeiaute101;
     }
 
     /**

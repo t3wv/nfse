@@ -9,6 +9,11 @@ import java.util.List;
 
 @Root(name = "IBSCBS")
 public class NFSeSefinNacionalInfoIBSCBS {
+    // Leiaute 1.01, substituído no 1.02 (NT 009); mantido só para ler NFS-e/DPS 1.01 recebidas (ex.: distribuição do ADN).
+    // No 1.02 o finNFSe fica em infDPS.
+    @Deprecated
+    @Element(name="finNFSe", required = false)
+    protected NFSeSefinNacionalInfoIBSCBSFinNFSe finNFSeLeiaute101;
     @Element(name="indFinal", required = false)
     protected Boolean indFinal;
     @Element(name="cIndOp", required = false)
@@ -131,6 +136,14 @@ public class NFSeSefinNacionalInfoIBSCBS {
     public NFSeSefinNacionalInfoIBSCBS setTpEnteGov(NFSeSefinNacionalInfoIBSCBSTpEnteGov tpEnteGov) {
         this.tpEnteGov = tpEnteGov;
         return this;
+    }
+
+    /**
+     * @return finNFSe como vem em DPS do leiaute 1.01; no 1.02 use {@link NFSeSefinNacionalInfDPS#getFinalidade()}
+     */
+    @Deprecated
+    public NFSeSefinNacionalInfoIBSCBSFinNFSe getFinNFSeLeiaute101() {
+        return finNFSeLeiaute101;
     }
 
     /**

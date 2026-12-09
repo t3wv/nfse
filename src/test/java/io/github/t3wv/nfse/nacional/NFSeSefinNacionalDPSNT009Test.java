@@ -180,10 +180,9 @@ public class NFSeSefinNacionalDPSNT009Test {
 
     @Test
     @SuppressWarnings("deprecation")
-    public void dpsNoLeiauteAnteriorAindaELidaSemEstrito() throws Exception {
+    public void dpsNoLeiauteAnteriorELidaNoModoEstrito() throws Exception {
         // Leiaute anterior à NT 009: finNFSe no IBSCBS, CST/cClassTrib no gIBSCBS, vDedRed,
-        // gReeRepRes e imovel com cCIB. As NFS-e recebidas são lidas sem modo estrito
-        // (NFSeSefinNacionalGetResponse, NFSeSefinNacionalNFSePostResponseSucesso).
+        // gReeRepRes e imovel com cCIB.
         final var xmlAnterior = dpsBase().toXml()
                 .replace("<indDest>0</indDest>", "")
                 .replace("<cIndOp>100301</cIndOp>", "<cIndOp>100301</cIndOp><indDest>0</indDest>")
@@ -197,21 +196,28 @@ public class NFSeSefinNacionalDPSNT009Test {
                 .replace("<indDest>0</indDest>", "<indDest>0</indDest><imovel><cCIB>12345678</cCIB></imovel>")
                 .replace("</vServPrest>", "</vServPrest><vDedRed><pDR>10.00</pDR></vDedRed>");
 
-        Assertions.assertThrows(Exception.class, () -> new NFSePersister().read(NFSeSefinNacionalDPS.class, xmlAnterior));
-        final var lida = new NFSePersister(false).read(NFSeSefinNacionalDPS.class, xmlAnterior);
+        // As NFS-e 1.01 continuam em produção (ambiente 1) e chegam pela distribuição do ADN: a leitura estrita aceita
+        // os campos do leiaute anterior, que ficam só para leitura.
+        final var lida = new NFSePersister().read(NFSeSefinNacionalDPS.class, xmlAnterior);
 
         Assertions.assertEquals("90010", String.valueOf(lida.getInfDPS().getNumeroDPS()));
-        // até o release 1 indDest vinha no IBSCBS
-        Assertions.assertNull(lida.getInfDPS().getIndDest());
+        // até o release 1 indDest vinha no IBSCBS; o getter do infDPS busca lá
         Assertions.assertEquals(NFSeSefinNacionalInfoIBSCBSIndDest.TOMADOR, lida.getInfDPS().getInfoIBSCBS().getIndDest());
+        Assertions.assertEquals(NFSeSefinNacionalInfoIBSCBSIndDest.TOMADOR, lida.getInfDPS().getIndDest());
+        Assertions.assertEquals(NFSeSefinNacionalInfoIBSCBSFinNFSe.REGULAR, lida.getInfDPS().getInfoIBSCBS().getFinNFSeLeiaute101());
+        Assertions.assertEquals("000", lida.getInfDPS().getInfoIBSCBS().getValores().getTrib().getgIBSCBS().getCSTLeiaute101());
+        Assertions.assertEquals(1, lida.getInfDPS().getInfoIBSCBS().getValores().getgReeRepResLeiaute101().size());
+        Assertions.assertEquals("12345678", lida.getInfDPS().getInfoIBSCBS().getImovel().getcCIBLeiaute101());
+        Assertions.assertEquals(new BigDecimal("10.00"), lida.getInfDPS().getValores().getValoresDeducaoBaseCalculo().getPercentualPadrao());
     }
 
     @Test
-    public void valoresDaNfseNoLeiauteAnteriorAindaSaoLidosSemEstrito() throws Exception {
-        final var valores = new NFSePersister(false).read(NFSeSefinNacionalValoresNFSe.class,
+    public void valoresDaNfseNoLeiauteAnteriorSaoLidosNoModoEstrito() throws Exception {
+        final var valores = new NFSePersister().read(NFSeSefinNacionalValoresNFSe.class,
                 "<valores><vCalcDR>10.00</vCalcDR><vLiq>90.00</vLiq></valores>");
 
         Assertions.assertEquals(new BigDecimal("90.00"), valores.getVLiq());
+        Assertions.assertEquals(new BigDecimal("10.00"), valores.getVCalcDR());
     }
 
     @Test

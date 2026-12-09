@@ -23,6 +23,9 @@ public class NFSeSefinNacionalComercioExterior {
     protected String numeroFatura;
     @Element(name = "vFatura", required = false)
     protected BigDecimal valorFatura;
+    // Leiaute 1.01, substituído no 1.02 (NT 009); mantido só para ler NFS-e/DPS 1.01 recebidas (ex.: distribuição do ADN).
+    @Element(name = "vServMoeda", required = false)
+    protected BigDecimal valorServicoMoedaEstrangeiraLeiaute101;
     @Element(name = "mecAFComexP")
     protected NFSeSefinNacionalComercioExteriorMecanismoApoioPrestador mecanismoApoioComercioExteriorPrestador;
     @Element(name = "mecAFComexT")
@@ -34,6 +37,11 @@ public class NFSeSefinNacionalComercioExterior {
     protected String nduimp;
     @Element(name = "nDUE", required = false)
     protected String ndue;
+    // Leiaute 1.01, substituído no 1.02 (NT 009); mantido só para ler NFS-e/DPS 1.01 recebidas (ex.: distribuição do ADN).
+    @Element(name = "nDI", required = false)
+    protected String ndiLeiaute101;
+    @Element(name = "nRE", required = false)
+    protected String nreLeiaute101;
     @Element(name = "mdic")
     protected NFSeSefinNacionalComercioExteriorCompartilharComMDIC compartilharComMDIC;
     @Element(name = "nContCambio", required = false)
@@ -204,6 +212,27 @@ public class NFSeSefinNacionalComercioExterior {
     public NFSeSefinNacionalComercioExterior setNDUE(String ndue) {
         this.ndue = ndue;
         return this;
+    }
+
+    /**
+     * @return Valor do serviço na moeda estrangeira (vServMoeda), só em DPS do leiaute 1.01; no 1.02 veja {@link #getVFatura()}
+     */
+    public BigDecimal getValorServicoMoedaEstrangeiraLeiaute101() {
+        return valorServicoMoedaEstrangeiraLeiaute101;
+    }
+
+    /**
+     * @return Número da Declaração de Importação (nDI), só em DPS do leiaute 1.01; no 1.02 veja {@link #getNDUIMP()}
+     */
+    public String getNDILeiaute101() {
+        return ndiLeiaute101;
+    }
+
+    /**
+     * @return Número do Registro de Exportação (nRE), só em DPS do leiaute 1.01; no 1.02 veja {@link #getNDUE()}
+     */
+    public String getNRELeiaute101() {
+        return nreLeiaute101;
     }
 
     /**

@@ -77,6 +77,9 @@ public class NFSeRegistryMatcher extends RegistryMatcher {
         super.bind(NFSeSefinNacionalInfoIBSCBSCondominioTipoCobranca.class, new NFSeSefinNacionalInfoIBSCBSCondominioTipoCobrancaTransformer());
         super.bind(NFSeSefinNacionalInfoIBSCBSCondominioTipoDesconto.class, new NFSeSefinNacionalInfoIBSCBSCondominioTipoDescontoTransformer());
         super.bind(NFSeSefinNacionalInfoIBSCBSTipoChaveDFe.class, new NFSeSefinNacionalInfoIBSCBSTipoChaveDFeTransformer());
+        // leiaute 1.01 (vDedRed e gReeRepRes), só leitura
+        super.bind(NFSeSefinNacionalDocDedRedTipoDeducaoReducao.class, new NFSeSefinNacionalDocDedRedTipoDeducaoReducaoTransformer());
+        super.bind(NFSeSefinNacionalInfoIBSCBSTpReeRepRes.class, new NFSeSefinNacionalInfoIBSCBSTpReeRepResTransformer());
 
         // NFSe São Paulo
         super.bind(TpOpcaoSimplesNFe.class, new NFSeSPSaoPauloTpOpcaoSimplesNFeTransformer());

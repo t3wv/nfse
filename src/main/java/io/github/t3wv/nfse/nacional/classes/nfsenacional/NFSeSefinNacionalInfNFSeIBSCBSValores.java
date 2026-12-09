@@ -8,6 +8,10 @@ public class NFSeSefinNacionalInfNFSeIBSCBSValores {
     @Element(name = "vBC", required = false)
     private BigDecimal vBC;
 
+    // Leiaute 1.01, substituído no 1.02 (NT 009); mantido só para ler NFS-e/DPS 1.01 recebidas (ex.: distribuição do ADN).
+    @Element(name = "vCalcReeRepRes", required = false)
+    private BigDecimal vCalcReeRepRes;
+
     @Element(name = "vCalcAjusteBCLocImoveis", required = false)
     private BigDecimal vCalcAjusteBCLocImoveis;
 
@@ -57,6 +61,14 @@ public class NFSeSefinNacionalInfNFSeIBSCBSValores {
     public NFSeSefinNacionalInfNFSeIBSCBSValores setvCalcAjusteBCIBSCBS(BigDecimal vCalcAjusteBCIBSCBS) {
         this.vCalcAjusteBCIBSCBS = vCalcAjusteBCIBSCBS;
         return this;
+    }
+
+    /**
+     * @return Valor calculado do reembolso/repasse/ressarcimento, só em NFS-e do leiaute 1.01; no 1.02 veja
+     * {@link #getvCalcAjusteBCIBSCBS()}
+     */
+    public BigDecimal getvCalcReeRepRes() {
+        return vCalcReeRepRes;
     }
 
     public NFSeSefinNacionalInfNFSeIBSCBSValoresUF getUf() {

@@ -191,6 +191,10 @@ public class NFSeSefinNacionalInfDPS {
      * @return finalidade da emissão
      */
     public NFSeSefinNacionalInfoIBSCBSFinNFSe getFinalidade() {
+        // DPS 1.01 lida: o finNFSe vem dentro do IBSCBS e aqui fica só o padrão REGULAR
+        if (infoIBSCBS != null && infoIBSCBS.getFinNFSeLeiaute101() != null) {
+            return infoIBSCBS.getFinNFSeLeiaute101();
+        }
         return finalidade;
     }
 
@@ -292,6 +296,10 @@ public class NFSeSefinNacionalInfDPS {
      * @return indDest
      */
     public NFSeSefinNacionalInfoIBSCBSIndDest getIndDest() {
+        // DPS 1.01 lida: indDest vem dentro do IBSCBS
+        if (indDest == null && infoIBSCBS != null) {
+            return infoIBSCBS.getIndDest();
+        }
         return indDest;
     }
 
@@ -312,6 +320,10 @@ public class NFSeSefinNacionalInfDPS {
      * @return dest
      */
     public NFSeSefinNacionalInfoIBSCBSInfoDest getDest() {
+        // DPS 1.01 lida: dest vem dentro do IBSCBS
+        if (dest == null && infoIBSCBS != null) {
+            return infoIBSCBS.getDest();
+        }
         return dest;
     }
 

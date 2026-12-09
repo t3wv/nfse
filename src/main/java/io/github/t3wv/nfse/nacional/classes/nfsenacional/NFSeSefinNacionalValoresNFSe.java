@@ -7,6 +7,9 @@ import java.math.BigDecimal;
 
 @Root(name = "ValoresNFSe")
 public class NFSeSefinNacionalValoresNFSe {
+    // Leiaute 1.01, substituído no 1.02 (NT 009); mantido só para ler NFS-e/DPS 1.01 recebidas (ex.: distribuição do ADN).
+    @Element(name = "vCalcDR", required = false)
+    protected BigDecimal vCalcDR;
     @Element(name = "vCalcAjusteBCISSQN", required = false)
     protected BigDecimal vCalcAjusteBCISSQN;
 
@@ -36,6 +39,14 @@ public class NFSeSefinNacionalValoresNFSe {
     public NFSeSefinNacionalValoresNFSe setVCalcAjusteBCISSQN(BigDecimal value) {
         this.vCalcAjusteBCISSQN = value;
         return this;
+    }
+
+    /**
+     * Valor calculado da dedução/redução da base de cálculo, só em NFS-e do leiaute 1.01; no 1.02 veja
+     * {@link #getVCalcAjusteBCISSQN()}
+     */
+    public BigDecimal getVCalcDR() {
+        return vCalcDR;
     }
 
     public NFSeSefinNacionalValoresNFSeTipoBeneficioMunicipal getTpBM() {
