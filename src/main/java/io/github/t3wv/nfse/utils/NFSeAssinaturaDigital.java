@@ -34,6 +34,7 @@ import java.security.interfaces.RSAPublicKey;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Enumeration;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -91,21 +92,50 @@ public class NFSeAssinaturaDigital implements NFSeLogger {
             throw new IllegalStateException("Nao foi encontrada a assinatura do XML.");
         }
 
-        // a NFS-e tem duas assinaturas (a da DPS, aninhada no infNFSe, e a da Sefin sobre o infNFSe): todas precisam conferir
+        // o documento pode ter uma ou mais assinaturas (a da Sefin sobre o infNFSe e, se houver, a da DPS; uma por RPS num lote): todas precisam conferir
+        int conferidas = 0;
         for (int i = 0; i < nodeList.getLength(); i++) {
-            if (!isAssinaturaValida(document, nodeList.item(i))) {
+            final Node assinatura = nodeList.item(i);
+            if (isReferenciaAoDocumentoOriginal(document, assinatura)) {
+                continue;
+            }
+            if (!isAssinaturaValida(document, assinatura)) {
                 return false;
             }
+            conferidas++;
+        }
+        if (conferidas == 0) {
+            throw new IllegalStateException("Nao foi encontrada assinatura que possa ser conferida no XML.");
         }
         return true;
     }
 
+    /**
+     * Assinatura aninhada (não filha do elemento raiz) com referência vazia (URI=""), como a de uma DPS assinada sobre o
+     * documento inteiro e depois incluída na NFS-e: o "documento inteiro" agora é outro e ela não tem como conferir. Fica
+     * coberta pela assinatura de quem a incluiu (a da Sefin sobre o infNFSe), que é conferida.
+     */
+    private static boolean isReferenciaAoDocumentoOriginal(final Document document, final Node assinatura) {
+        if (assinatura.getParentNode() == document.getDocumentElement() || !(assinatura instanceof Element elemento)) {
+            return false;
+        }
+        final NodeList referencias = elemento.getElementsByTagNameNS(XMLSignature.XMLNS, "Reference");
+        return referencias.getLength() == 1 && ((Element) referencias.item(0)).hasAttribute("URI")
+                && ((Element) referencias.item(0)).getAttribute("URI").isEmpty();
+    }
+
     private static boolean isAssinaturaValida(final Document document, final Node assinaturaNode) throws Exception {
         final DOMValidateContext validateContext = new DOMValidateContext(new NFSeKeySelector(), assinaturaNode);
-        for (final String tag : NFSeAssinaturaDigital.ELEMENTOS_ASSINAVEIS) {
-            final NodeList elements = document.getElementsByTagName(tag);
-            if (elements.getLength() > 0) {
-                validateContext.setIdAttributeNS((Element) elements.item(0), null, "Id");
+        // registra o Id de todo elemento que o tenha (infNFSe, infDPS, infEvento, infPedReg, RPS...); Id repetido seria ambiguo
+        final Set<String> ids = new HashSet<>();
+        final NodeList elements = document.getElementsByTagName("*");
+        for (int i = 0; i < elements.getLength(); i++) {
+            final Element element = (Element) elements.item(i);
+            if (element.hasAttributeNS(null, "Id")) {
+                if (!ids.add(element.getAttributeNS(null, "Id"))) {
+                    throw new IllegalStateException("Id repetido no XML: " + element.getAttributeNS(null, "Id"));
+                }
+                validateContext.setIdAttributeNS(element, null, "Id");
             }
         }
 
