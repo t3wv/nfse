@@ -21,13 +21,14 @@ public class NFSeSefinNacionalInfNFSeIBSCBSValores {
     @Element(name = "vReceitaBrutaSN", required = false)
     private BigDecimal vReceitaBrutaSN;
 
-    @Element(name = "uf")
+    // a Sefin pode omitir ou gerar vazios os grupos uf/mun/fed quando não há alíquota (ex.: CST 410), apesar do XSD
+    @Element(name = "uf", required = false)
     private NFSeSefinNacionalInfNFSeIBSCBSValoresUF uf;
 
-    @Element(name = "mun")
+    @Element(name = "mun", required = false)
     private NFSeSefinNacionalInfNFSeIBSCBSValoresMun mun;
 
-    @Element(name = "fed")
+    @Element(name = "fed", required = false)
     private NFSeSefinNacionalInfNFSeIBSCBSValoresFed fed;
 
     public BigDecimal getvBC() {

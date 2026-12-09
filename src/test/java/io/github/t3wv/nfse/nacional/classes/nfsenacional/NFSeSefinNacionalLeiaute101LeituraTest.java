@@ -129,4 +129,27 @@ class NFSeSefinNacionalLeiaute101LeituraTest {
         Assertions.assertEquals("2612345678", comExt.getNDILeiaute101());
         Assertions.assertNull(comExt.getVFatura());
     }
+
+    /**
+     * A Sefin Nacional gera NFS-e de substituição com cStat 101, que não está na enumeração TStat dos XSD 1.01 e 1.02.
+     */
+    @Test
+    void deveLerNFSeDeSubstituicaoComCStat101() throws Exception {
+        final var xml = XML.replace("<cStat>100</cStat>", "<cStat>101</cStat>");
+        Assertions.assertEquals(NFSeSefinNacionalInfNFSeSituacao.SUBSTITUICAO, ler(xml).getInfNFSe().getSituacao());
+        Assertions.assertEquals(NFSeSefinNacionalInfNFSeSituacao.SUBSTITUICAO, NFSeSefinNacionalInfNFSeSituacao.valueOfCodigo("101"));
+    }
+
+    /**
+     * A Sefin Nacional gera uf, mun e fed vazios quando não há alíquota (ex.: CST 410), apesar de o XSD exigir os campos.
+     */
+    @Test
+    void deveLerAliquotasIBSCBSVazias() throws Exception {
+        final var xml = XML.replaceFirst("(?s)<uf>.*?</fed>", "<uf/><mun/><fed/>");
+        final var valores = ler(xml).getInfNFSe().getIbsCbs().getValores();
+        Assertions.assertNotNull(valores.getUf());
+        Assertions.assertNull(valores.getUf().getpIBSUF());
+        Assertions.assertNull(valores.getMun().getpIBSMun());
+        Assertions.assertNull(valores.getFed().getpCBS());
+    }
 }

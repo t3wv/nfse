@@ -5,11 +5,12 @@ import org.simpleframework.xml.Element;
 import java.math.BigDecimal;
 
 public class NFSeSefinNacionalInfNFSeIBSCBSValoresUF {
-    @Element(name = "pIBSUF")
+    // A Sefin Nacional gera <uf/>, <mun/> e <fed/> vazios quando não há alíquota (ex.: CST 410), apesar de o XSD exigir os campos.
+    @Element(name = "pIBSUF", required = false)
     private BigDecimal pIBSUF;
     @Element(name = "pRedAliqUF", required = false)
     private BigDecimal pRedAliqUF;
-    @Element(name = "pAliqEfetUF")
+    @Element(name = "pAliqEfetUF", required = false)
     private BigDecimal pAliqEfetUF;
 
     public BigDecimal getpIBSUF() {
