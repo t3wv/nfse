@@ -37,6 +37,10 @@ public class WSSefinNFSe implements NFSeLogger {
      * Produção, ambiente 1 da Sefin Nacional: leiaute 1.01 (NT 004 + NT 007), mantido durante a transição para o 1.02.
      * Não aceita a DPS gerada por esta biblioteca. Eventos de NFS-e emitidas no 1.01 podem precisar deste endpoint
      * (o ambiente 2 "apoia exclusivamente documentos na versão 1.02"); o swagger não esclarece.
+     * <p>
+     * Limitação: nenhum método desta classe usa este endpoint. Consultas, eventos e cancelamentos em produção vão
+     * sempre para {@link #URL_BASE_PRODUCAO} (/v2), com pedido de evento na versão 1.02, inclusive para NFS-e emitidas
+     * no 1.01. Se o ambiente 2 recusar uma dessas notas, o evento precisa ser enviado ao ambiente 1 por fora.
      */
     public static final String URL_BASE_PRODUCAO_LEIAUTE_101 = "https://sefin.nfse.gov.br/sefinnacional";
     /**
