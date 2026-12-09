@@ -28,6 +28,9 @@ public class NFSeSefinNacionalInfNFSe {
     protected String versaoAplicacao;
     @Element(name = "ambGer", required = true)
     protected NFSeSefinNacionalInfNFSeAmbienteGeracao ambienteGeracao;
+    // Release 2 da NT 009: preenchido pela Sefin Nacional nas notas geradas pelos emissores nacionais.
+    @Element(name = "verCalcIBSCBS", required = false)
+    protected String versaoCalculadoraIBSCBS;
     @Element(name = "tpEmis", required = true)
     protected NFSeSefinNacionalInfNFSeTipoEmissao tipoEmissao;
     @Element(name = "procEmi", required = false)
@@ -40,6 +43,9 @@ public class NFSeSefinNacionalInfNFSe {
     protected String numeroDFSe;
     @Element(name = "emit", required = true)
     protected NFSeSefinNacionalEmitente emitente;
+    // leiaute 1.02 (NT 009)
+    @Element(name = "emitRepres", required = false)
+    protected NFSeSefinNacionalEmitRepres emitenteRepresentante;
     @Element(name = "valores", required = true)
     protected NFSeSefinNacionalValoresNFSe valores;
     @Element(name = "xOutInf", required = false)
@@ -141,6 +147,18 @@ public class NFSeSefinNacionalInfNFSe {
         return this;
     }
 
+    /**
+     * @return Versão da calculadora de tributos (IBS/CBS) que gerou a NFS-e, quando a Sefin Nacional a informa
+     */
+    public String getVersaoCalculadoraIBSCBS() {
+        return versaoCalculadoraIBSCBS;
+    }
+
+    public NFSeSefinNacionalInfNFSe setVersaoCalculadoraIBSCBS(String versaoCalculadoraIBSCBS) {
+        this.versaoCalculadoraIBSCBS = versaoCalculadoraIBSCBS;
+        return this;
+    }
+
     public NFSeSefinNacionalInfNFSeTipoEmissao getTipoEmissao() {
         return tipoEmissao;
     }
@@ -190,6 +208,10 @@ public class NFSeSefinNacionalInfNFSe {
      * @return Informações de uso da Administração Tributária Municipal
      */
     public String getInformacoesUsoAdministracaoTributaria() {
+        // leiaute 1.00: o campo vinha dentro de valores
+        if (informacoesUsoAdministracaoTributaria == null && valores != null) {
+            return valores.getXOutInfLeiaute100();
+        }
         return informacoesUsoAdministracaoTributaria;
     }
 
@@ -207,6 +229,20 @@ public class NFSeSefinNacionalInfNFSe {
 
     public NFSeSefinNacionalInfNFSe setEmitente(NFSeSefinNacionalEmitente emitente) {
         this.emitente = emitente;
+        return this;
+    }
+
+    /**
+     * Representante do emitente (leiaute 1.02): só vem quando a emissão foi feita por representação.
+     *
+     * @return emitRepres
+     */
+    public NFSeSefinNacionalEmitRepres getEmitenteRepresentante() {
+        return emitenteRepresentante;
+    }
+
+    public NFSeSefinNacionalInfNFSe setEmitenteRepresentante(NFSeSefinNacionalEmitRepres emitenteRepresentante) {
+        this.emitenteRepresentante = emitenteRepresentante;
         return this;
     }
 

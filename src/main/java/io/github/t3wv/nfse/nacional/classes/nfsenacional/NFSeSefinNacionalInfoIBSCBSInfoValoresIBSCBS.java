@@ -7,31 +7,30 @@ import org.simpleframework.xml.core.Persister;
 
 import java.io.StringWriter;
 import java.util.ArrayList;
-import java.util.List;
 
+/**
+ * Grupo de valores do IBS e da CBS (TCRTCInfoValoresIBSCBS). Pela NT SE/CGNFS-e 009 o gReeRepRes
+ * saiu daqui: os ajustes por documento foram unificados no vAjusteBC de infDPS/valores.
+ */
 public class NFSeSefinNacionalInfoIBSCBSInfoValoresIBSCBS {
 
+    // Leiaute 1.01, substituído no 1.02 (NT 009); mantido só para ler NFS-e/DPS 1.01 recebidas (ex.: distribuição do ADN).
     @ElementList(name = "gReeRepRes", entry = "documentos", required = false)
-    protected ArrayList<NFSeSefinNacionalInfoIBSCBSListaDoc> gReeRepRes;
+    protected ArrayList<NFSeSefinNacionalInfoIBSCBSListaDoc> gReeRepResLeiaute101;
 
     @Element(name = "trib")
     protected NFSeSefinNacionalInfoIBSCBSInfoTributos trib;
 
-    public List<NFSeSefinNacionalInfoIBSCBSListaDoc> getGReeRepRes() {
-        return gReeRepRes;
+    /**
+     * @return Reembolso, repasse e ressarcimento (gReeRepRes), só em DPS do leiaute 1.01; no 1.02 veja vAjusteBC
+     * em {@link NFSeSefinNacionalInfoValores#getValoresAjusteBaseCalculo()}
+     */
+    public ArrayList<NFSeSefinNacionalInfoIBSCBSListaDoc> getgReeRepResLeiaute101() {
+        return gReeRepResLeiaute101;
     }
 
     public NFSeSefinNacionalInfoIBSCBSInfoTributos getTrib() {
         return trib;
-    }
-
-    public List<NFSeSefinNacionalInfoIBSCBSListaDoc> getgReeRepRes() {
-        return gReeRepRes;
-    }
-
-    public NFSeSefinNacionalInfoIBSCBSInfoValoresIBSCBS setgReeRepRes(ArrayList<NFSeSefinNacionalInfoIBSCBSListaDoc> gReeRepRes) {
-        this.gReeRepRes = gReeRepRes;
-        return this;
     }
 
     public NFSeSefinNacionalInfoIBSCBSInfoValoresIBSCBS setTrib(NFSeSefinNacionalInfoIBSCBSInfoTributos trib) {
@@ -42,8 +41,7 @@ public class NFSeSefinNacionalInfoIBSCBSInfoValoresIBSCBS {
     @Override
     public String toString() {
         return "NFSeSefinNacionalInfoIBSCBSInfoValoresIBSCBS{" +
-                "gReeRepRes=" + gReeRepRes +
-                ", trib=" + trib +
+                "trib=" + trib +
                 '}';
     }
 
@@ -54,4 +52,3 @@ public class NFSeSefinNacionalInfoIBSCBSInfoValoresIBSCBS {
         return writer.toString();
     }
 }
-

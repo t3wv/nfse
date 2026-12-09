@@ -19,6 +19,14 @@ public class NFSeSefinNacionalEnderObraEvento {
     @Element(name = "xBairro")
     protected String xBairro;
 
+    // Leiaute 1.00: o endereço no exterior vinha solto no grupo, sem o endExt
+    @Element(name = "cEndPost", required = false)
+    protected String codigoPostal;
+    @Element(name = "xCidade", required = false)
+    protected String cidade;
+    @Element(name = "xEstProvReg", required = false)
+    protected String estadoProvinciaRegiao;
+
     /**
      * CEP do endereço da obra
      * @return CEP do endereço da obra
@@ -37,10 +45,14 @@ public class NFSeSefinNacionalEnderObraEvento {
     }
 
     /**
-     * Endereço no exterior da obra
+     * Endereço no exterior da obra. Em NFS-e do leiaute 1.00, em que os campos vinham soltos no grupo, é montado a
+     * partir deles.
      * @return Endereço no exterior da obra
      */
     public NFSeSefinNacionalEnderExtSimples getEnderecoExterior() {
+        if (enderecoExterior == null && (codigoPostal != null || cidade != null || estadoProvinciaRegiao != null)) {
+            return new NFSeSefinNacionalEnderExtSimples().setCodigoPostal(codigoPostal).setCidade(cidade).setEstadoProvinciaRegiao(estadoProvinciaRegiao);
+        }
         return enderecoExterior;
     }
 

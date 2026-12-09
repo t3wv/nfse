@@ -8,6 +8,7 @@
 
 package io.github.t3wv.nfse.nacional.classes.nfsenacional;
 
+import org.simpleframework.xml.Attribute;
 import org.simpleframework.xml.Element;
 import org.simpleframework.xml.Root;
 
@@ -22,6 +23,11 @@ public class SignatureType {
     protected SignatureKeyInfoType keyInfo;
     @Element(name = "ID", required = false)
     protected String id;
+    /**
+     * Atributo Id opcional do xmldsig (ds:SignatureType), usado por alguns emissores.
+     */
+    @Attribute(name = "Id", required = false)
+    protected String idAtributo;
 
     /**
      * Gets the value of the signedInfo property.
@@ -103,6 +109,10 @@ public class SignatureType {
      *     {@link String }
      *     
      */
+    public String getIdAtributo() {
+        return idAtributo;
+    }
+
     public String getId() {
         return id;
     }

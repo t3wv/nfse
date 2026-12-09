@@ -1,5 +1,7 @@
 package io.github.t3wv.nfse.nacional.danfse;
 
+import io.github.t3wv.nfse.nacional.classes.nfsenacional.NFSeSefinNacionalInfNFSeIBSCBSTotais;
+import io.github.t3wv.nfse.nacional.classes.nfsenacional.NFSeSefinNacionalInfoIBSCBSInfoTributos;
 import io.github.t3wv.nfse.nacional.classes.nfsenacional.NFSeSefinNacionalRegimeTributarioRegimeEspecialTributacao;
 import io.github.t3wv.nfse.nacional.classes.nfsenacional.NFSeSefinNacionalTribMunicipalTributacaoISSQN;
 
@@ -123,7 +125,7 @@ final class DanfseTributos {
     }
 
     /**
-     * Valores zerados (como o vCalcReeRepRes 0.00 que o Sistema Nacional sempre informa) não contam como dado da linha.
+     * Valores zerados (como o vCalcAjusteBCIBSCBS 0.00 que o Sistema Nacional informa) não contam como dado da linha.
      */
     private static boolean temBeneficioOuDeducao(final DanfseNota nota) {
         final var valores = nota.inf().getValores();
@@ -150,18 +152,50 @@ final class DanfseTributos {
     }
 
     /**
-     * Total de deduções e reduções: vCalcDR (ou, sem ele, vDR) mais vCalcReeRepRes do IBS/CBS (item 2.4.5).
+     * Total de deduções e reduções (item 2.4.5). No leiaute da NT 009, vDedRed e gReeRepRes viraram vAjusteBC: soma o
+     * vCalcAjusteBCISSQN (ou, sem ele, o vAjusteBCISSQN da DPS) com o ajuste da base do IBS/CBS.
      */
     private static BigDecimal totalDeducoesReducoes(final DanfseNota nota) {
         final var valores = nota.inf().getValores();
-        final var deducao = nota.dps().getValores() == null ? null : nota.dps().getValores().getValoresDeducaoBaseCalculo();
-        final var calculado = valores == null ? null : valores.getVCalcDR();
-        final var deducaoInformada = calculado != null ? calculado : deducao == null ? null : deducao.getValorMonetarioPadrao();
-        final var reeRepRes = nota.ibsCbsNota() == null || nota.ibsCbsNota().getValores() == null ? null : nota.ibsCbsNota().getValores().getvCalcReeRepRes();
-        if (deducaoInformada == null) {
-            return reeRepRes;
+        final var ajuste = nota.dps().getValores() == null ? null : nota.dps().getValores().getValoresAjusteBaseCalculo();
+        final var calculado = valores == null ? null : valores.getVCalcAjusteBCISSQN();
+        final var ajusteInformado = calculado != null ? calculado : ajuste == null ? null : ajuste.getvAjusteBCISSQN();
+        final var ajusteIssqn = ajusteInformado != null ? ajusteInformado : deducaoLeiaute101(nota);
+        // vCalcAjusteBCIBSCBS, vCalcAjusteBCLocImoveis (locação de imóveis) ou, no 1.01, vCalcReeRepRes
+        final var ajusteIbsCbs = ajusteBaseCalculoIbsCbs(nota);
+        if (ajusteIssqn == null) {
+            return ajusteIbsCbs;
         }
-        return reeRepRes == null ? deducaoInformada : deducaoInformada.add(reeRepRes);
+        return ajusteIbsCbs == null ? ajusteIssqn : ajusteIssqn.add(ajusteIbsCbs);
+    }
+
+    /**
+     * NFS-e do leiaute 1.01: vCalcDR ou, sem ele, o valor do vDedRed da DPS.
+     */
+    private static BigDecimal deducaoLeiaute101(final DanfseNota nota) {
+        final var calculado = nota.inf().getValores() == null ? null : nota.inf().getValores().getVCalcDR();
+        if (calculado != null) {
+            return calculado;
+        }
+        final var deducao = nota.dps().getValores() == null ? null : nota.dps().getValores().getValoresDeducaoBaseCalculo();
+        return deducao == null ? null : deducao.getValorMonetarioPadrao();
+    }
+
+    /**
+     * Ajuste da base de cálculo do IBS/CBS: vCalcAjusteBCIBSCBS ou, sem ele, vCalcAjusteBCLocImoveis (só da locação de imóveis,
+     * subitem 99.03). O XSD usa um "ou" o outro na fórmula do vBC, então os dois não se somam.
+     */
+    private static BigDecimal ajusteBaseCalculoIbsCbs(final DanfseNota nota) {
+        final var ibsCbs = nota.ibsCbsNota();
+        final var valores = ibsCbs == null ? null : ibsCbs.getValores();
+        if (valores == null) {
+            return null;
+        }
+        if (valores.getvCalcAjusteBCIBSCBS() != null) {
+            return valores.getvCalcAjusteBCIBSCBS();
+        }
+        // NFS-e do leiaute 1.01: vCalcReeRepRes
+        return valores.getvCalcAjusteBCLocImoveis() != null ? valores.getvCalcAjusteBCLocImoveis() : valores.getvCalcReeRepRes();
     }
 
     private static BigDecimal descontoIncondicionado(final DanfseNota nota) {
@@ -263,12 +297,13 @@ final class DanfseTributos {
         final var ibs = totais == null ? null : totais.getgIBS();
         final var cbs = totais == null ? null : totais.getgCBS();
         final var dps = nota.ibsCbsDps();
-        final var tributos = dps == null || dps.getValores() == null || dps.getValores().getTrib() == null ? null : dps.getValores().getTrib().getgIBSCBS();
+        // NT 009: CST e cClassTrib sairam do gIBSCBS e ficam direto em trib
+        final var tributos = dps == null || dps.getValores() == null ? null : dps.getValores().getTrib();
 
         canvas.divisoria();
         canvas.tituloBloco("TRIBUTAÇÃO IBS/CBS");
         canvas.campo(1, 1, "CST / cClassTrib", tributos == null ? DanfseFormatador.SEM_INFORMACAO
-                : DanfseFormatador.limitar(DanfseFormatador.ouTraco(tributos.getCST()) + " / " + DanfseFormatador.ouTraco(tributos.getcClassTrib()), 12));
+                : DanfseFormatador.limitar(DanfseFormatador.ouTraco(cst(tributos)) + " / " + DanfseFormatador.ouTraco(cClassTrib(tributos)), 12));
         final var indicador = ibsCbs == null && dps == null ? DanfseFormatador.SEM_INFORMACAO
                 : DanfseFormatador.ouTraco(dps == null ? null : dps.getcIndOp()) + " / "
                 + DanfseFormatador.ouTraco(ibsCbs == null ? null : ibsCbs.getcLocalidadeIncid()) + " / "
@@ -292,35 +327,76 @@ final class DanfseTributos {
         canvas.campo(3, 1, "Valor Apurado Estadual - IBS", DanfseFormatador.valor(ibs == null || ibs.getgIBSUFTot() == null ? null : ibs.getgIBSUFTot().getvIBSUF()));
         canvas.avancar(LINHA);
 
-        canvas.campo(0, 1, "Valor Total Apurado - IBS", DanfseFormatador.valor(ibs == null ? null : ibs.getvIBSTot()));
+        canvas.campo(0, 1, "Valor Total Apurado - IBS", DanfseFormatador.valor(valorIbs(totais)));
         canvas.campo(1, 1, "Alíquota - CBS", DanfseFormatador.percentual(fed == null ? null : fed.getpCBS()));
         canvas.campo(2, 1, "Alíquota Efetiva - CBS", DanfseFormatador.percentual(fed == null ? null : fed.getpAliqEfetCBS()));
-        canvas.campo(3, 1, "Valor Total Apurado - CBS", DanfseFormatador.valor(cbs == null ? null : cbs.getvCBS()));
+        canvas.campo(3, 1, "Valor Total Apurado - CBS", DanfseFormatador.valor(valorCbs(totais)));
         canvas.avancar(LINHA);
     }
 
     /**
-     * Exclusões e reduções da base de cálculo do IBS/CBS: soma de vDescIncond, vCalcReeRepRes, vISSQN, vPis e vCofins
-     * (item 2.4.5).
+     * CST do trib ou, em NFS-e do leiaute 1.01, do gIBSCBS.
+     */
+    private static String cst(final NFSeSefinNacionalInfoIBSCBSInfoTributos tributos) {
+        return tributos.getCST() != null || tributos.getgIBSCBS() == null ? tributos.getCST() : tributos.getgIBSCBS().getCSTLeiaute101();
+    }
+
+    /**
+     * cClassTrib do trib ou, em NFS-e do leiaute 1.01, do gIBSCBS.
+     */
+    private static String cClassTrib(final NFSeSefinNacionalInfoIBSCBSInfoTributos tributos) {
+        return tributos.getcClassTrib() != null || tributos.getgIBSCBS() == null ? tributos.getcClassTrib() : tributos.getgIBSCBS().getcClassTribLeiaute101();
+    }
+
+    /**
+     * Valor do IBS: vIBSTot do gIBS ou, para optante do Simples Nacional que não recebe vIBSTot, o vIBSSN do
+     * gTribSN (NT SE/CGNFS-e 009, item 2.4).
+     */
+    static BigDecimal valorIbs(final NFSeSefinNacionalInfNFSeIBSCBSTotais totais) {
+        if (totais == null) {
+            return null;
+        }
+        if (totais.getgIBS() != null && totais.getgIBS().getvIBSTot() != null) {
+            return totais.getgIBS().getvIBSTot();
+        }
+        return totais.getgTribSN() == null ? null : totais.getgTribSN().getvIBSSN();
+    }
+
+    /**
+     * Valor da CBS: vCBS do gCBS ou, para optante do Simples Nacional que não recebe vCBS, o vCBSSN do
+     * gTribSN (NT SE/CGNFS-e 009, item 2.4).
+     */
+    static BigDecimal valorCbs(final NFSeSefinNacionalInfNFSeIBSCBSTotais totais) {
+        if (totais == null) {
+            return null;
+        }
+        if (totais.getgCBS() != null && totais.getgCBS().getvCBS() != null) {
+            return totais.getgCBS().getvCBS();
+        }
+        return totais.getgTribSN() == null ? null : totais.getgTribSN().getvCBSSN();
+    }
+
+    /**
+     * Exclusões e reduções da base de cálculo do IBS/CBS: soma de vDescIncond,
+     * ajuste da BC do IBS/CBS (o antigo vCalcReeRepRes), vISSQN, vPis e vCofins (item 2.4.5).
      */
     static BigDecimal exclusoesEReducoes(final DanfseNota nota) {
         final var valores = nota.inf().getValores();
         final var pisCofins = nota.pisCofins();
-        final var ibsCbs = nota.ibsCbsNota();
         final var descontoIncondicionado = descontoIncondicionado(nota);
-        final var reeRepRes = ibsCbs == null || ibsCbs.getValores() == null ? null : ibsCbs.getValores().getvCalcReeRepRes();
+        final var ajusteIbsCbs = ajusteBaseCalculoIbsCbs(nota);
         final var issqn = valores == null ? null : valores.getVISSQN();
         final var pis = pisCofins == null ? null : pisCofins.getValorPIS();
         final var cofins = pisCofins == null ? null : pisCofins.getValorCofins();
-        if (descontoIncondicionado == null && reeRepRes == null && issqn == null && pis == null && cofins == null) {
+        if (descontoIncondicionado == null && ajusteIbsCbs == null && issqn == null && pis == null && cofins == null) {
             return null;
         }
         var total = BigDecimal.ZERO;
         if (descontoIncondicionado != null) {
             total = total.add(descontoIncondicionado);
         }
-        if (reeRepRes != null) {
-            total = total.add(reeRepRes);
+        if (ajusteIbsCbs != null) {
+            total = total.add(ajusteIbsCbs);
         }
         if (issqn != null) {
             total = total.add(issqn);
@@ -339,8 +415,8 @@ final class DanfseTributos {
         final var valoresDps = nota.dps().getValores();
         final var servico = valoresDps == null ? null : valoresDps.getValoresServicoPrestado();
         final var totais = nota.ibsCbsNota() == null ? null : nota.ibsCbsNota().getTotCIBS();
-        final var ibs = totais == null || totais.getgIBS() == null ? null : totais.getgIBS().getvIBSTot();
-        final var cbs = totais == null || totais.getgCBS() == null ? null : totais.getgCBS().getvCBS();
+        final var ibs = valorIbs(totais);
+        final var cbs = valorCbs(totais);
 
         canvas.divisoria();
         canvas.tituloBloco("VALOR TOTAL DA NFS-e");

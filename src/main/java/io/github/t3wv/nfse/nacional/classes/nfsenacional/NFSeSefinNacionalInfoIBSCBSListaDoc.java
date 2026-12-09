@@ -6,6 +6,7 @@ import org.simpleframework.xml.ElementUnion;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+/* Leiaute 1.01, substituído no 1.02 (NT 009); mantido só para ler NFS-e/DPS 1.01 recebidas (ex.: distribuição do ADN). Substituído por vAjusteBC. */
 public class NFSeSefinNacionalInfoIBSCBSListaDoc {
     @ElementUnion({
             @Element(name = "dFeNacional", type = NFSeSefinNacionalInfoIBSCBSDocumentoDFe.class),

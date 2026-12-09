@@ -9,7 +9,7 @@ import java.util.List;
 @Root(name = "ListaDocDedRed")
 public class NFSeSefinNacionalListaDocDedRed {
 
-    @Element(name = "docDedRed", required = true)
+    @ElementList(entry = "docDedRed", inline = true)
     protected List<NFSeSefinNacionalDocDedRed> docDedRed;
 
     public List<NFSeSefinNacionalDocDedRed> getDocDedRed() {

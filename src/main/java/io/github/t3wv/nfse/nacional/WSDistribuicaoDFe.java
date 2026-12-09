@@ -12,6 +12,9 @@ import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Objects;
 
 /**
  * Distribuição de DF-e do ADN (Ambiente de Dados Nacional) — o serviço que entrega ao contribuinte
@@ -92,23 +95,36 @@ public class WSDistribuicaoDFe implements NFSeLogger {
     }
 
     /**
+     * Primeiro NSU gerado para o contribuinte numa data ({@code GET /DFe/PrimeiroNSU/{data}}), para começar ou
+     * retomar a distribuição a partir de um dia sem varrer desde o NSU 0.
+     *
+     * <p>A data é a de <b>geração do NSU</b> (quando o documento ficou disponível para distribuição), que costuma, mas
+     * não precisa, coincidir com a emissão: uma nota enviada com atraso tem emissão anterior à geração do NSU.
+     *
+     * @param data data de geração do NSU
+     * @return {@link NFSeAdnLoteDistribuicaoResponse} com o NSU em {@link NFSeAdnLoteDistribuicaoResponse#getPrimeiroNSU()}
+     * ({@code DOCUMENTOS_LOCALIZADOS}), {@code NENHUM_DOCUMENTO_LOCALIZADO} (HTTP 404) quando não há documento na data, ou
+     * {@code REJEICAO} (HTTP 400) com o detalhamento em {@code Erros}.
+     * @throws Exception Se ocorrer um erro durante a requisição ou no processamento da resposta.
+     */
+    public NFSeAdnLoteDistribuicaoResponse consultarPrimeiroNSU(final LocalDate data) throws Exception {
+        Objects.requireNonNull(data, "Data de geração do NSU é obrigatória");
+        return this.executarConsulta(new URI("%s/DFe/PrimeiroNSU/%s".formatted(this.getUrlBase(), data.format(DateTimeFormatter.ISO_LOCAL_DATE))));
+    }
+
+    /**
      * Consulta os DF-e do tipo Evento vinculados a uma chave de acesso.
      *
-     * @param chaveAcesso Chave de acesso da NFS-e, podendo conter caracteres não numéricos que
-     *                    serão removidos automaticamente; após normalização, deve conter
-     *                    exatamente 50 dígitos.
+     * @param chaveAcesso Chave de acesso da NFS-e, normalizada por
+     *                    {@link NFSeUtils#normalizarChaveAcessoNFSe(String)} (sem separadores e sem
+     *                    o prefixo {@code NFS}); deve ter exatamente 50 letras ou dígitos.
      * @return Objeto {@link NFSeAdnLoteDistribuicaoResponse} com os eventos da chave.
-     * @throws IllegalArgumentException Se a chave de acesso normalizada não tiver 50 dígitos.
+     * @throws IllegalArgumentException Se a chave de acesso normalizada não tiver 50 letras ou dígitos.
      * @throws Exception                Se ocorrer um erro durante a requisição ou no processamento da resposta.
      */
     public NFSeAdnLoteDistribuicaoResponse consultarEventosPorChaveAcesso(final String chaveAcesso) throws Exception {
-        //normaliza a chave de acesso removendo quaisquer caracteres não numéricos
-        final var chaveAcessoNormalizada = StringUtils.defaultString(chaveAcesso).replaceAll("\\D", "");
-
-        //valida o tamanho da chave de acesso, pois precisa ser exatamente 50 caracteres numericos
-        if (!chaveAcessoNormalizada.matches("\\d{50}")) {
-            throw new IllegalArgumentException("Chave de acesso da NFSe deve conter exatamente 50 dígitos numéricos!");
-        }
+        //normaliza e valida a chave: 50 letras ou dígitos (CNPJ alfanumérico e release 3 da NT 009)
+        final var chaveAcessoNormalizada = NFSeUtils.normalizarChaveAcessoNFSe(chaveAcesso);
 
         final var url = new URI("%s/NFSe/%s/Eventos".formatted(this.getUrlBase(), chaveAcessoNormalizada));
         return this.executarConsulta(url);

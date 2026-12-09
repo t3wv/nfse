@@ -3,7 +3,7 @@ package io.github.t3wv.nfse.utils;
 import io.github.t3wv.nfse.NFSeConfig;
 import io.github.t3wv.nfse.NFSeLogger;
 
-import javax.net.ssl.KeyManagerFactory;
+import javax.net.ssl.KeyManager;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.TrustManagerFactory;
 import java.net.URI;
@@ -68,12 +68,10 @@ public class NFSeHttpClient implements NFSeLogger {
     }
 
     private SSLContext getSslContext() throws Exception {
-        KeyManagerFactory keyManagerFactory = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm());
-        keyManagerFactory.init(config.getKeyStoreCertificado(), config.getCertificadoSenha().toCharArray());
         final TrustManagerFactory trustManagerFactory = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
         trustManagerFactory.init(config.getKeyStoreCadeia());
         final SSLContext sslContext = SSLContext.getInstance(PROTOCOL);
-        sslContext.init(keyManagerFactory.getKeyManagers(), trustManagerFactory.getTrustManagers(), null);
+        sslContext.init(new KeyManager[]{new NFSeKeyManager(config)}, trustManagerFactory.getTrustManagers(), null);
         return sslContext;
     }
 }

@@ -94,6 +94,17 @@ public class NFSeAdnDistribuicaoTest {
     }
 
     @Test
+    public void desserializaPrimeiroNSUDaData() throws Exception {
+        // exemplo do swagger de /contribuintes (GET /DFe/PrimeiroNSU/{data}), em PascalCase como o ADN devolve
+        final var resposta = desserializar("""
+                {"StatusProcessamento":"DOCUMENTOS_LOCALIZADOS","PrimeiroNSU":123456,"Alertas":[],
+                 "TipoAmbiente":"HOMOLOGACAO","VersaoAplicativo":"1.0.0.0","DataHoraProcessamento":"2026-12-09T11:43:26.7243203-03:00"}""");
+        Assertions.assertEquals(NFSeAdnStatusProcessamento.DOCUMENTOS_LOCALIZADOS, resposta.getStatusProcessamento());
+        Assertions.assertEquals(123456L, resposta.getPrimeiroNSU());
+        Assertions.assertTrue(resposta.getLoteDFe().isEmpty());
+    }
+
+    @Test
     public void desserializaLoteVazioComRejeicao() throws Exception {
         final var json = """
             {

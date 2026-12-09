@@ -14,9 +14,13 @@ public class NFSeSefinNacionalInfoValores {
     protected NFSeSefinNacionalVServPrest valoresServicoPrestado;
     @Element(name="vDescCondIncond", required = false)
     protected NFSeSefinNacionalVDescCondIncond valoresDescontosCondicionadosIncondicionados;
+    @Element(name="vAjusteBC", required = false)
+    protected NFSeSefinNacionalInfoAjusteBC valoresAjusteBaseCalculo;
+    // Leiaute 1.01, substituído no 1.02 (NT 009); mantido só para ler NFS-e/DPS 1.01 recebidas (ex.: distribuição do ADN).
     @Element(name="vDedRed", required = false)
     protected NFSeSefinNacionalInfoDedRed valoresDeducaoBaseCalculo;
-    @Element(name="trib")
+    // opcional no XSD 1.02 (obrigatório até o 1.01)
+    @Element(name="trib", required = false)
     protected NFSeSefinNacionalInfoTributacao tributos;
 
     /**
@@ -54,20 +58,28 @@ public class NFSeSefinNacionalInfoValores {
     }
 
     /**
-     * @return Valores de Dedução da Base de Cálculo
+     * @return Valores para ajuste da base de cálculo (vAjusteBC, NT SE/CGNFS-e 009; substitui o vDedRed)
      */
-    public NFSeSefinNacionalInfoDedRed getValoresDeducaoBaseCalculo() {
-        return valoresDeducaoBaseCalculo;
+    public NFSeSefinNacionalInfoAjusteBC getValoresAjusteBaseCalculo() {
+        return valoresAjusteBaseCalculo;
     }
 
     /**
-     * Define os Valores de Dedução da Base de Cálculo
+     * Define os valores para ajuste da base de cálculo (vAjusteBC, NT SE/CGNFS-e 009; substitui o vDedRed)
      *
-     * @param value Valores de Dedução da Base de Cálculo
+     * @param value valores para ajuste da base de cálculo
      */
-    public NFSeSefinNacionalInfoValores setValoresDeducaoBaseCalculo(NFSeSefinNacionalInfoDedRed value) {
-        this.valoresDeducaoBaseCalculo = value;
+    public NFSeSefinNacionalInfoValores setValoresAjusteBaseCalculo(NFSeSefinNacionalInfoAjusteBC value) {
+        this.valoresAjusteBaseCalculo = value;
         return this;
+    }
+
+    /**
+     * @return Dedução/redução da base de cálculo do ISSQN (vDedRed), só em DPS do leiaute 1.01; no 1.02 veja
+     * {@link #getValoresAjusteBaseCalculo()}
+     */
+    public NFSeSefinNacionalInfoDedRed getValoresDeducaoBaseCalculo() {
+        return valoresDeducaoBaseCalculo;
     }
 
     /**

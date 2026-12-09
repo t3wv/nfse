@@ -3,10 +3,12 @@ package io.github.t3wv.nfse.nacional.classes.nfsenacional;
 import org.simpleframework.xml.Element;
 
 public class NFSeSefinNacionalInfoIBSCBSInfoTributosGIBSCBS {
-    @Element(name = "CST")
-    protected String CST;
-    @Element(name = "cClassTrib")
-    protected String cClassTrib;
+    // Leiaute 1.01, substituído no 1.02 (NT 009); mantido só para ler NFS-e/DPS 1.01 recebidas (ex.: distribuição do ADN).
+    // No 1.02 CST e cClassTrib ficam direto em trib (NFSeSefinNacionalInfoIBSCBSInfoTributos).
+    @Element(name = "CST", required = false)
+    protected String cstLeiaute101;
+    @Element(name = "cClassTrib", required = false)
+    protected String cClassTribLeiaute101;
     @Element(name = "cCredPres", required = false)
     protected String cCredPres;
     @Element(name = "gTribRegular", required = false)
@@ -15,39 +17,17 @@ public class NFSeSefinNacionalInfoIBSCBSInfoTributosGIBSCBS {
     protected NFSeSefinNacionalInfoIBSCBSInfoTributosGIBSCBSGDif gDif;
 
     /**
-     * Código de Situação Tributária do IBS e da CBS
-     * @return
+     * @return CST do IBS/CBS como vem em DPS do leiaute 1.01; no 1.02 veja {@link NFSeSefinNacionalInfoIBSCBSInfoTributos}
      */
-    public String getCST() {
-        return CST;
+    public String getCSTLeiaute101() {
+        return cstLeiaute101;
     }
 
     /**
-     * Código de Situação Tributária do IBS e da CBS
-     * @param CST
-     * @return NFSeSefinNacionalInfoIBSCBSInfoTributosGIBSCBS
+     * @return cClassTrib como vem em DPS do leiaute 1.01; no 1.02 veja {@link NFSeSefinNacionalInfoIBSCBSInfoTributos}
      */
-    public NFSeSefinNacionalInfoIBSCBSInfoTributosGIBSCBS setCST(String CST) {
-        this.CST = CST;
-        return this;
-    }
-
-    /**
-     * Código de Classificação Tributária do IBS e da CBS
-     * @return
-     */
-    public String getcClassTrib() {
-        return cClassTrib;
-    }
-
-    /**
-     * Código de Classificação Tributária do IBS e da CBS
-     * @param cClassTrib
-     * @return NFSeSefinNacionalInfoIBSCBSInfoTributosGIBSCBS
-     */
-    public NFSeSefinNacionalInfoIBSCBSInfoTributosGIBSCBS setcClassTrib(String cClassTrib) {
-        this.cClassTrib = cClassTrib;
-        return this;
+    public String getcClassTribLeiaute101() {
+        return cClassTribLeiaute101;
     }
 
     public String getcCredPres() {
@@ -80,9 +60,7 @@ public class NFSeSefinNacionalInfoIBSCBSInfoTributosGIBSCBS {
     @Override
     public String toString() {
         return "NFSeSefinNacionalInfoIBSCBSInfoTributosGIBSCBS{" +
-                "CST='" + CST + '\'' +
-                ", cClassTrib='" + cClassTrib + '\'' +
-                ", cCredPres='" + cCredPres + '\'' +
+                "cCredPres='" + cCredPres + '\'' +
                 ", gTribRegular=" + gTribRegular +
                 ", gDif=" + gDif +
                 '}';

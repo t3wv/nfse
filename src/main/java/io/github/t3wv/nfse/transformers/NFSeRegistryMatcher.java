@@ -39,6 +39,8 @@ public class NFSeRegistryMatcher extends RegistryMatcher {
         super.bind(NFSeSefinNacionalInfoPrestadorCodigoNaoNIF.class, new NFSeSefinNacionalInfoPrestadorCodigoNaoNIFTransformer());
         super.bind(NFSeSefinNacionalRegimeTributarioSituacaoSimplesNacional.class, new NFSeSefinNacionalRegimeTributarioSituacaoSimplesNacionalTransformer());
         super.bind(NFSeSefinNacionalRegimeTributarioApuracaoAposLimiteSimples.class, new NFSeSefinNacionalRegimeTributarioApuracaoAposLimiteSimplesTransformer());
+        super.bind(NFSeSefinNacionalRegimeTributarioApuracaoIBSCBSSimples.class, new NFSeSefinNacionalRegimeTributarioApuracaoIBSCBSSimplesTransformer());
+        super.bind(NFSeSefinNacionalCServAtividadeSimplesNacional.class, new NFSeSefinNacionalCServAtividadeSimplesNacionalTransformer());
         super.bind(NFSeSefinNacionalRegimeTributarioRegimeEspecialTributacao.class, new NFSeSefinNacionalRegimeTributarioRegimeEspecialTributacaoTransformer());
         super.bind(NFSeSefinNacionalComercioExteriorModoPrestacao.class, new NFSeSefinNacionalComercioExteriorModoPrestacaoTransformer());
         super.bind(NFSeSefinNacionalComercioExteriorVinculoEntrePartes.class, new NFSeSefinNacionalComercioExteriorVinculoEntrePartesTransformer());
@@ -46,7 +48,8 @@ public class NFSeRegistryMatcher extends RegistryMatcher {
         super.bind(NFSeSefinNacionalComercioExteriorMecanismoApoioTomador.class, new NFSeSefinNacionalComercioExteriorMecanismoApoioTomadorTransformer());
         super.bind(NFSeSefinNacionalComercioExteriorMovimentacaoTemporariaBens.class, new NFSeSefinNacionalComercioExteriorMovimentacaoTemporariaBensTransformer());
         super.bind(NFSeSefinNacionalComercioExteriorCompartilharComMDIC.class, new NFSeSefinNacionalComercioExteriorCompartilharComMDICTransformer());
-        super.bind(NFSeSefinNacionalDocDedRedTipoDeducaoReducao.class, new NFSeSefinNacionalDocDedRedTipoDeducaoReducaoTransformer());
+        super.bind(NFSeSefinNacionalDocAjusteBCTipoAjuste.class, new NFSeSefinNacionalDocAjusteBCTipoAjusteTransformer());
+        super.bind(NFSeSefinNacionalInfoIBSCBSImovelTipoAjusteBC.class, new NFSeSefinNacionalInfoIBSCBSImovelTipoAjusteBCTransformer());
         super.bind(NFSeSefinNacionalTribMunicipalTributacaoISSQN.class, new NFSeSefinNacionalTribMunicipalTributacaoISSQNTransformer());
         super.bind(NFSeSefinNacionalValoresNFSeTipoBeneficioMunicipal.class, new NFSeSefinNacionalValoresNFSeTipoBeneficioMunicipalTransformer());
         super.bind(NFSeSefinNacionalExigSuspensaTipoSuspensao.class, new NFSeSefinNacionalExigSuspensaTipoSuspensaoTransformer());
@@ -70,7 +73,12 @@ public class NFSeRegistryMatcher extends RegistryMatcher {
         super.bind(NFSeSefinNacionalInfoIBSCBSTpOper.class, new NFSeSefinNacionalInfoIBSCBSTpOperTransformer());
         super.bind(NFSeSefinNacionalInfoIBSCBSTpEnteGov.class, new NFSeSefinNacionalInfoIBSCBSTpEnteGovTransformer());
         super.bind(NFSeSefinNacionalInfoIBSCBSIndDest.class, new NFSeSefinNacionalInfoIBSCBSIndDestTransformer());
+        super.bind(NFSeSefinNacionalEmitRepresIndicador.class, new NFSeSefinNacionalEmitRepresIndicadorTransformer());
+        super.bind(NFSeSefinNacionalInfoIBSCBSCondominioTipoCobranca.class, new NFSeSefinNacionalInfoIBSCBSCondominioTipoCobrancaTransformer());
+        super.bind(NFSeSefinNacionalInfoIBSCBSCondominioTipoDesconto.class, new NFSeSefinNacionalInfoIBSCBSCondominioTipoDescontoTransformer());
         super.bind(NFSeSefinNacionalInfoIBSCBSTipoChaveDFe.class, new NFSeSefinNacionalInfoIBSCBSTipoChaveDFeTransformer());
+        // leiaute 1.01 (vDedRed e gReeRepRes), só leitura
+        super.bind(NFSeSefinNacionalDocDedRedTipoDeducaoReducao.class, new NFSeSefinNacionalDocDedRedTipoDeducaoReducaoTransformer());
         super.bind(NFSeSefinNacionalInfoIBSCBSTpReeRepRes.class, new NFSeSefinNacionalInfoIBSCBSTpReeRepResTransformer());
 
         // NFSe São Paulo

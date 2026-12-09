@@ -1,5 +1,6 @@
 package io.github.t3wv.nfse.nacional.classes.nfsenacional;
 
+import io.github.t3wv.nfse.nacional.WSSefinNFSe;
 import io.github.t3wv.nfse.utils.NFSePersister;
 import io.github.t3wv.nfse.utils.NFSeXmlValidator;
 import org.junit.jupiter.api.Assertions;
@@ -13,7 +14,8 @@ import java.time.LocalDate;
  */
 class NFSeSefinNacionalAtvEventoTest {
 
-    private static final String XSD_DPS = "NFSeNacional_nfse-esquemas_xsd-v1-01-20260209/Schemas/1.01/DPS_v1.01.xsd";
+    // O mesmo XSD da DPS que a lib usa no envio (producao restrita, leiaute da NT 009).
+    private static final String XSD_DPS = WSSefinNFSe.XSD_DPS;
 
     private static String xmlComEvento(final String evento) {
         // atvEvento vem depois de obra e antes de infoCompl no grupo serv
@@ -63,10 +65,14 @@ class NFSeSefinNacionalAtvEventoTest {
     }
 
     @Test
-    void deveRecusarOsNomesDoLeiaute100() {
-        Assertions.assertThrows(Exception.class, () -> lerEvento("<id>EVT-2026-001</id>").getId());
-        Assertions.assertThrows(Exception.class, () -> new NFSePersister().read(NFSeSefinNacionalNFSe.class,
-                xmlComEvento("<idAtvEvt>X</idAtvEvt>").replace("<xNome>Show de rock</xNome>", "<desc>Show de rock</desc>")));
+    void deveAceitarOsNomesDoLeiaute100() throws Exception {
+        // leiaute 1.00: desc e id, lidos pelos @ElementUnion de xNome e idAtvEvt
+        Assertions.assertEquals("EVT-2026-001", lerEvento("<id>EVT-2026-001</id>").getId());
+        final var evento = new NFSePersister().read(NFSeSefinNacionalNFSe.class,
+                        xmlComEvento("<idAtvEvt>X</idAtvEvt>").replace("<xNome>Show de rock</xNome>", "<desc>Show de rock</desc>"))
+                .getInfNFSe().getDPS().getInfDPS().getServicoPrestado().getEvento();
+        Assertions.assertEquals("Show de rock", evento.getDescricao());
+        Assertions.assertEquals("X", evento.getId());
     }
 
     @Test

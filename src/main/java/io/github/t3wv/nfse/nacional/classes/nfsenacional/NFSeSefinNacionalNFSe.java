@@ -1,6 +1,7 @@
 package io.github.t3wv.nfse.nacional.classes.nfsenacional;
 
 import org.simpleframework.xml.*;
+import io.github.t3wv.nfse.utils.NFSePersister;
 import org.simpleframework.xml.core.Persister;
 
 import java.io.StringWriter;
@@ -35,7 +36,7 @@ public class NFSeSefinNacionalNFSe {
     }
 
     public String toXml() throws Exception {
-        Persister serializer = new Persister();
+        Persister serializer = new NFSePersister();
         StringWriter writer = new StringWriter();
         serializer.write(this, writer);
         return writer.toString();

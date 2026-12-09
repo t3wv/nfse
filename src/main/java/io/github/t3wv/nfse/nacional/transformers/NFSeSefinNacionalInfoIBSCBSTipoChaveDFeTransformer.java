@@ -1,16 +1,16 @@
 package io.github.t3wv.nfse.nacional.transformers;
 
-import io.github.t3wv.nfse.nacional.classes.nfsenacional.NFSeSefinNacionalInfoIBSCBSTpOper;
+import io.github.t3wv.nfse.nacional.classes.nfsenacional.NFSeSefinNacionalInfoIBSCBSTipoChaveDFe;
 import org.simpleframework.xml.transform.Transform;
 
-public class NFSeSefinNacionalInfoIBSCBSTipoChaveDFeTransformer implements Transform<NFSeSefinNacionalInfoIBSCBSTpOper>{
+public class NFSeSefinNacionalInfoIBSCBSTipoChaveDFeTransformer implements Transform<NFSeSefinNacionalInfoIBSCBSTipoChaveDFe>{
     @Override
-    public NFSeSefinNacionalInfoIBSCBSTpOper read(String value) {
-        return NFSeSefinNacionalInfoIBSCBSTpOper.valueOfCodigo(value);
+    public NFSeSefinNacionalInfoIBSCBSTipoChaveDFe read(String value) {
+        return NFSeSefinNacionalInfoIBSCBSTipoChaveDFe.valueOfCodigo(value);
     }
 
     @Override
-    public String write(NFSeSefinNacionalInfoIBSCBSTpOper value) {
+    public String write(NFSeSefinNacionalInfoIBSCBSTipoChaveDFe value) {
         return value.getCodigo();
     }
 }

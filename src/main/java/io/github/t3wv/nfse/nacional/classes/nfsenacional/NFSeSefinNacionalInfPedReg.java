@@ -20,6 +20,13 @@ public class NFSeSefinNacionalInfPedReg {
     protected String cpfAutor;
     @Element(name = "chNFSe")
     protected String chaveAcessoNFSE;
+    /**
+     * Número do pedido de registro do evento. Não consta em nenhum XSD publicado (1.00 a 1.02), mas vem em pedidos
+     * antigos (2023) distribuídos pelo ADN. Somente leitura.
+     */
+    @Deprecated
+    @Element(name = "nPedRegEvento", required = false)
+    protected String numeroPedidoRegistroEvento;
     @Attribute(name = "Id")
     protected String id;
 
@@ -122,4 +129,12 @@ public class NFSeSefinNacionalInfPedReg {
         return this;
     }
 
+
+    /**
+     * @return Número do pedido de registro do evento, só presente em pedidos antigos (fora do XSD).
+     */
+    @Deprecated
+    public String getNumeroPedidoRegistroEventoLegado() {
+        return numeroPedidoRegistroEvento;
+    }
 }

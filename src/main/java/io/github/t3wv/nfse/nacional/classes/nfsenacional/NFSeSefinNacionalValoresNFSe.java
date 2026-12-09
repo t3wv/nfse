@@ -7,8 +7,12 @@ import java.math.BigDecimal;
 
 @Root(name = "ValoresNFSe")
 public class NFSeSefinNacionalValoresNFSe {
+    // Leiaute 1.01, substituído no 1.02 (NT 009); mantido só para ler NFS-e/DPS 1.01 recebidas (ex.: distribuição do ADN).
     @Element(name = "vCalcDR", required = false)
     protected BigDecimal vCalcDR;
+    @Element(name = "vCalcAjusteBCISSQN", required = false)
+    protected BigDecimal vCalcAjusteBCISSQN;
+
     @Element(name = "tpBM", required = false)
     protected NFSeSefinNacionalValoresNFSeTipoBeneficioMunicipal tpBM;
     @Element(name = "vCalcBM", required = false)
@@ -23,15 +27,33 @@ public class NFSeSefinNacionalValoresNFSe {
     protected BigDecimal vTotalRet;
     @Element(name = "vLiq")
     protected BigDecimal vLiq;
+    /**
+     * Uso da Administração Tributária Municipal. Só existe aqui no leiaute 1.00; a partir do 1.01 o campo fica em
+     * {@link NFSeSefinNacionalInfNFSe}. Somente leitura.
+     */
+    @Deprecated
+    @Element(name = "xOutInf", required = false)
+    protected String xOutInf;
 
 
-    public BigDecimal getVCalcDR() {
-        return vCalcDR;
+    /**
+     * Valor calculado do ajuste da base de cálculo do ISSQN (NT SE/CGNFS-e 009; substitui o vCalcDR)
+     */
+    public BigDecimal getVCalcAjusteBCISSQN() {
+        return vCalcAjusteBCISSQN;
     }
 
-    public NFSeSefinNacionalValoresNFSe setVCalcDR(BigDecimal value) {
-        this.vCalcDR = value;
+    public NFSeSefinNacionalValoresNFSe setVCalcAjusteBCISSQN(BigDecimal value) {
+        this.vCalcAjusteBCISSQN = value;
         return this;
+    }
+
+    /**
+     * Valor calculado da dedução/redução da base de cálculo, só em NFS-e do leiaute 1.01; no 1.02 veja
+     * {@link #getVCalcAjusteBCISSQN()}
+     */
+    public BigDecimal getVCalcDR() {
+        return vCalcDR;
     }
 
     public NFSeSefinNacionalValoresNFSeTipoBeneficioMunicipal getTpBM() {
@@ -95,6 +117,15 @@ public class NFSeSefinNacionalValoresNFSe {
     public NFSeSefinNacionalValoresNFSe setVLiq(BigDecimal value) {
         this.vLiq = value;
         return this;
+    }
+
+    /**
+     * @return Informações de uso da Administração Tributária Municipal, só preenchido em NFS-e do leiaute 1.00. Prefira
+     * {@link NFSeSefinNacionalInfNFSe#getInformacoesUsoAdministracaoTributaria()}, que já considera os dois leiautes.
+     */
+    @Deprecated
+    public String getXOutInfLeiaute100() {
+        return xOutInf;
     }
 
 }

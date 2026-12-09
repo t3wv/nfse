@@ -27,6 +27,10 @@ public class NFSeSefinNacionalInfDPS {
     protected NFSeSefinNacionalInfDPSTipoEmitente tipoEmitente;
     @Element(name = "cMotivoEmisTI", required = false)
     protected NFSeSefinNacionalTSMotivoEmisTI motivoEmissaoTomadorIntermediario;
+    // required = false só para ler DPS anteriores à NT 009, que não têm o campo aqui; como o
+    // padrão é REGULAR, toda DPS nova sai com finNFSe.
+    @Element(name = "finNFSe", required = false)
+    protected NFSeSefinNacionalInfoIBSCBSFinNFSe finalidade = NFSeSefinNacionalInfoIBSCBSFinNFSe.REGULAR;
     @Element(name = "chNFSeRej", required = false)
     protected String chaveNFSeRejeitada;
     @Element(name = "cLocEmi")
@@ -37,6 +41,14 @@ public class NFSeSefinNacionalInfDPS {
     protected NFSeSefinNacionalInfoPrestador prestador;
     @Element(name = "toma", required = false)
     protected NFSeSefinNacionalInfoPessoa tomador;
+    // Release 2 da NT 009 (XSD de produção restrita de 24/11/2026): indDest e dest saíram do grupo
+    // IBSCBS para cá, logo depois de toma. O XSD exige indDest em toda DPS; required = false aqui só
+    // para ler DPS anteriores, que o trazem dentro do IBSCBS. Sem valor padrão de propósito: a
+    // validação contra o XSD recusa a DPS que não o informar.
+    @Element(name = "indDest", required = false)
+    protected NFSeSefinNacionalInfoIBSCBSIndDest indDest;
+    @Element(name = "dest", required = false)
+    protected NFSeSefinNacionalInfoIBSCBSInfoDest dest;
     @Element(name = "interm", required = false)
     protected NFSeSefinNacionalInfoPessoa intermediario;
     @Element(name = "serv")
@@ -174,6 +186,27 @@ public class NFSeSefinNacionalInfDPS {
     }
 
     /**
+     * Indicador da finalidade da emissão de NFS-e (NT SE/CGNFS-e 009: saiu do grupo IBSCBS para o infDPS)
+     *
+     * @return finalidade da emissão
+     */
+    public NFSeSefinNacionalInfoIBSCBSFinNFSe getFinalidade() {
+        // DPS 1.01 lida: o finNFSe vem dentro do IBSCBS e aqui fica só o padrão REGULAR
+        if (infoIBSCBS != null && infoIBSCBS.getFinNFSeLeiaute101() != null) {
+            return infoIBSCBS.getFinNFSeLeiaute101();
+        }
+        return finalidade;
+    }
+
+    /**
+     * @param finalidade finalidade da emissão de NFS-e
+     */
+    public NFSeSefinNacionalInfDPS setFinalidade(NFSeSefinNacionalInfoIBSCBSFinNFSe finalidade) {
+        this.finalidade = finalidade;
+        return this;
+    }
+
+    /**
      * @return chave de acesso da NFS-e rejeitada pelo Tomador/Intermediário
      */
     public String getChaveNFSeRejeitada() {
@@ -254,6 +287,53 @@ public class NFSeSefinNacionalInfDPS {
      */
     public NFSeSefinNacionalInfDPS setTomador(NFSeSefinNacionalInfoPessoa tomador) {
         this.tomador = tomador;
+        return this;
+    }
+
+    /**
+     * A respeito do Destinatário dos serviços (obrigatório em toda DPS desde o release 2 da NT 009).
+     *
+     * @return indDest
+     */
+    public NFSeSefinNacionalInfoIBSCBSIndDest getIndDest() {
+        // DPS 1.01 lida: indDest vem dentro do IBSCBS
+        if (indDest == null && infoIBSCBS != null) {
+            return infoIBSCBS.getIndDest();
+        }
+        return indDest;
+    }
+
+    /**
+     * A respeito do Destinatário dos serviços (obrigatório em toda DPS desde o release 2 da NT 009).
+     *
+     * @param indDest indicador do destinatário
+     * @see NFSeSefinNacionalInfoIBSCBSIndDest
+     */
+    public NFSeSefinNacionalInfDPS setIndDest(NFSeSefinNacionalInfoIBSCBSIndDest indDest) {
+        this.indDest = indDest;
+        return this;
+    }
+
+    /**
+     * Grupo de informações relativas ao Destinatário, quando ele não é o próprio tomador.
+     *
+     * @return dest
+     */
+    public NFSeSefinNacionalInfoIBSCBSInfoDest getDest() {
+        // DPS 1.01 lida: dest vem dentro do IBSCBS
+        if (dest == null && infoIBSCBS != null) {
+            return infoIBSCBS.getDest();
+        }
+        return dest;
+    }
+
+    /**
+     * Grupo de informações relativas ao Destinatário, quando ele não é o próprio tomador.
+     *
+     * @param dest destinatário
+     */
+    public NFSeSefinNacionalInfDPS setDest(NFSeSefinNacionalInfoIBSCBSInfoDest dest) {
+        this.dest = dest;
         return this;
     }
 
