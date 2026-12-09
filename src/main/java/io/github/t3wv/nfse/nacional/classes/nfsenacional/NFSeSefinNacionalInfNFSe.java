@@ -208,6 +208,10 @@ public class NFSeSefinNacionalInfNFSe {
      * @return Informações de uso da Administração Tributária Municipal
      */
     public String getInformacoesUsoAdministracaoTributaria() {
+        // leiaute 1.00: o campo vinha dentro de valores
+        if (informacoesUsoAdministracaoTributaria == null && valores != null) {
+            return valores.getXOutInfLeiaute100();
+        }
         return informacoesUsoAdministracaoTributaria;
     }
 

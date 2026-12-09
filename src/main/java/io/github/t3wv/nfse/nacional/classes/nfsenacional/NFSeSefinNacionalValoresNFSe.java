@@ -27,6 +27,13 @@ public class NFSeSefinNacionalValoresNFSe {
     protected BigDecimal vTotalRet;
     @Element(name = "vLiq")
     protected BigDecimal vLiq;
+    /**
+     * Uso da Administração Tributária Municipal. Só existe aqui no leiaute 1.00; a partir do 1.01 o campo fica em
+     * {@link NFSeSefinNacionalInfNFSe}. Somente leitura.
+     */
+    @Deprecated
+    @Element(name = "xOutInf", required = false)
+    protected String xOutInf;
 
 
     /**
@@ -110,6 +117,15 @@ public class NFSeSefinNacionalValoresNFSe {
     public NFSeSefinNacionalValoresNFSe setVLiq(BigDecimal value) {
         this.vLiq = value;
         return this;
+    }
+
+    /**
+     * @return Informações de uso da Administração Tributária Municipal, só preenchido em NFS-e do leiaute 1.00. Prefira
+     * {@link NFSeSefinNacionalInfNFSe#getInformacoesUsoAdministracaoTributaria()}, que já considera os dois leiautes.
+     */
+    @Deprecated
+    public String getXOutInfLeiaute100() {
+        return xOutInf;
     }
 
 }

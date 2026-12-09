@@ -65,10 +65,14 @@ class NFSeSefinNacionalAtvEventoTest {
     }
 
     @Test
-    void deveRecusarOsNomesDoLeiaute100() {
-        Assertions.assertThrows(Exception.class, () -> lerEvento("<id>EVT-2026-001</id>").getId());
-        Assertions.assertThrows(Exception.class, () -> new NFSePersister().read(NFSeSefinNacionalNFSe.class,
-                xmlComEvento("<idAtvEvt>X</idAtvEvt>").replace("<xNome>Show de rock</xNome>", "<desc>Show de rock</desc>")));
+    void deveAceitarOsNomesDoLeiaute100() throws Exception {
+        // leiaute 1.00: desc e id, lidos pelos @ElementUnion de xNome e idAtvEvt
+        Assertions.assertEquals("EVT-2026-001", lerEvento("<id>EVT-2026-001</id>").getId());
+        final var evento = new NFSePersister().read(NFSeSefinNacionalNFSe.class,
+                        xmlComEvento("<idAtvEvt>X</idAtvEvt>").replace("<xNome>Show de rock</xNome>", "<desc>Show de rock</desc>"))
+                .getInfNFSe().getDPS().getInfDPS().getServicoPrestado().getEvento();
+        Assertions.assertEquals("Show de rock", evento.getDescricao());
+        Assertions.assertEquals("X", evento.getId());
     }
 
     @Test

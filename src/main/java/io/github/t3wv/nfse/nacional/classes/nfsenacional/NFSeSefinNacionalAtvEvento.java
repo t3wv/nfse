@@ -8,12 +8,18 @@ import java.time.LocalDate;
 /**
  * Grupo de informações do DPS relativas à Atividade do Evento (TCAtvEvento do leiaute 1.01).
  * Deve ser informado o identificador da atividade de evento ou o endereço do evento, não os dois.
+ * <p>
+ * Na leitura também aceita os nomes do leiaute 1.00 ({@code desc} e {@code id}); na escrita sempre gera os atuais
+ * ({@code xNome} e {@code idAtvEvt}), que são os primeiros de cada {@link ElementUnion}.
  */
 
 @Root(name = "atvEvento")
 public class NFSeSefinNacionalAtvEvento {
 
-    @Element(name = "xNome")
+    @ElementUnion({
+            @Element(name = "xNome", type = String.class),
+            @Element(name = "desc", type = String.class) // leiaute 1.00
+    })
     protected String descricao;
     @Element(name = "dtIni")
     protected LocalDate dataInicio;
@@ -21,7 +27,10 @@ public class NFSeSefinNacionalAtvEvento {
     protected LocalDate dataFim;
     @Element(name = "cMun", required = false)
     protected String codigoMunicipio;
-    @Element(name = "idAtvEvt", required = false)
+    @ElementUnion({
+            @Element(name = "idAtvEvt", type = String.class, required = false),
+            @Element(name = "id", type = String.class, required = false) // leiaute 1.00
+    })
     protected String id;
     @Element(name = "end", required = false)
     protected NFSeSefinNacionalEnderecoSimples endereco;

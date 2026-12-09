@@ -8,12 +8,35 @@ import java.math.BigDecimal;
 @Root(name = "BeneficioMunicipal")
 public class NFSeSefinNacionalBeneficioMunicipal {
 
+    /**
+     * Leiaute 1.00: tipo do benefício municipal (1 - Alíquota Diferenciada; 2 - Redução da BC; 3 - Isenção). Não existe no
+     * 1.01 e não deve ser usado na emissão.
+     */
+    @Element(name = "tpBM", required = false)
+    protected String tipoBeneficioLeiaute100;
+
     @Element(name = "nBM")
     protected String numeroBeneficio;
     @Element(name = "vRedBCBM", required = false)
     protected BigDecimal valorReducaoBaseCalculoBeneficioMunicipal;
     @Element(name = "pRedBCBM", required = false)
     protected BigDecimal percentualReducaoBaseCalculoBeneficioMunicipal;
+
+    /**
+     * @return Tipo do benefício municipal no leiaute 1.00 (1 - Alíquota Diferenciada; 2 - Redução da BC; 3 - Isenção), ou
+     * null em NFS-e do leiaute 1.01
+     */
+    public String getTipoBeneficioLeiaute100() {
+        return tipoBeneficioLeiaute100;
+    }
+
+    /**
+     * Somente leiaute 1.00. Não usar na emissão.
+     */
+    public NFSeSefinNacionalBeneficioMunicipal setTipoBeneficioLeiaute100(String tipoBeneficioLeiaute100) {
+        this.tipoBeneficioLeiaute100 = tipoBeneficioLeiaute100;
+        return this;
+    }
 
     /**
      * Identificador do benefício municipal parametrizado pelo município.
