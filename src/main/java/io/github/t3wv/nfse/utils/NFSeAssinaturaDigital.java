@@ -94,6 +94,7 @@ public class NFSeAssinaturaDigital implements NFSeLogger {
 
         // o documento pode ter uma ou mais assinaturas (a da Sefin sobre o infNFSe e, se houver, a da DPS; uma por RPS num lote): todas precisam conferir
         int conferidas = 0;
+        boolean cobreElementoPrincipal = false;
         for (int i = 0; i < nodeList.getLength(); i++) {
             final Node assinatura = nodeList.item(i);
             if (isReferenciaAoDocumentoOriginal(document, assinatura)) {
@@ -103,11 +104,42 @@ public class NFSeAssinaturaDigital implements NFSeLogger {
                 return false;
             }
             conferidas++;
+            cobreElementoPrincipal |= isReferenciaAoElementoPrincipal(document, (Element) assinatura);
         }
         if (conferidas == 0) {
             throw new IllegalStateException("Nao foi encontrada assinatura que possa ser conferida no XML.");
         }
+        // sem isso, apagar a assinatura da Sefin e alterar o infNFSe passaria, conferida so a da DPS aninhada
+        if (!cobreElementoPrincipal) {
+            throw new IllegalStateException("Nenhuma assinatura cobre o elemento principal do XML (o raiz ou um filho dele, como infNFSe, infEvento ou infDPS).");
+        }
         return true;
+    }
+
+    /**
+     * Se a assinatura referencia o elemento raiz ou um filho direto dele (infNFSe na NFS-e, infEvento no evento, infDPS na DPS).
+     */
+    private static boolean isReferenciaAoElementoPrincipal(final Document document, final Element assinatura) {
+        final NodeList referencias = assinatura.getElementsByTagNameNS(XMLSignature.XMLNS, "Reference");
+        if (referencias.getLength() != 1) {
+            return false;
+        }
+        final Element referencia = (Element) referencias.item(0);
+        final String id = referencia.getAttribute("URI").replaceFirst("^#", "");
+        final Element raiz = document.getDocumentElement();
+        if (id.isEmpty()) {
+            // URI="" na assinatura filha da raiz cobre o documento todo
+            return referencia.hasAttribute("URI") && referencia.getAttribute("URI").isEmpty() && assinatura.getParentNode() == raiz;
+        }
+        if (id.equals(raiz.getAttributeNS(null, "Id"))) {
+            return true;
+        }
+        for (Node filho = raiz.getFirstChild(); filho != null; filho = filho.getNextSibling()) {
+            if (filho instanceof Element elemento && id.equals(elemento.getAttributeNS(null, "Id"))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -145,7 +177,9 @@ public class NFSeAssinaturaDigital implements NFSeLogger {
 
         // a referencia so eh seguida no validate: confiro antes que ela aponta para dentro do proprio documento
         final List<Reference> referencias = assinatura.getSignedInfo().getReferences();
-        if (referencias.size() != 1 || referencias.get(0).getURI() == null || !referencias.get(0).getURI().startsWith("#")) {
+        // URI="" (o documento todo, como no pedido de evento que a lib assina) so na assinatura filha da raiz
+        final boolean documentoTodo = assinaturaNode.getParentNode() == document.getDocumentElement() && referencias.size() == 1 && "".equals(referencias.get(0).getURI());
+        if (referencias.size() != 1 || referencias.get(0).getURI() == null || !(documentoTodo || referencias.get(0).getURI().startsWith("#"))) {
             throw new IllegalStateException("A assinatura deve ter uma unica referencia para um elemento do proprio XML.");
         }
         final Reference referencia = referencias.get(0);
