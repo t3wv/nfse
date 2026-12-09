@@ -8,11 +8,11 @@ public final class NFSeSefinNacionalNFSeFixtures {
     /**
      * NFS-e com todos os grupos que o DANFSe imprime, em produção restrita (tpAmb = 2): prestador emitente, tomador,
      * intermediário, destinatário no exterior, substituição, obra, pedido, ISSQN com suspensão e benefício, PIS/COFINS
-     * retidos e IBS/CBS. A DPS é válida no XSD 1.01.
+     * retidos e IBS/CBS. A DPS é válida no XSD 1.02.
      */
     public static final String XML_COMPLETA = """
             <?xml version="1.0" encoding="utf-8"?>
-            <NFSe versao="1.01" xmlns="http://www.sped.fazenda.gov.br/nfse">
+            <NFSe versao="1.02" xmlns="http://www.sped.fazenda.gov.br/nfse">
                 <infNFSe Id="NFS35503082211222333000181000000000123426091234567895">
                     <xLocEmi>São Paulo</xLocEmi>
                     <xLocPrestacao>São Paulo</xLocPrestacao>
@@ -94,7 +94,7 @@ public final class NFSeSefinNacionalNFSeFixtures {
                             </gCBS>
                         </totCIBS>
                     </IBSCBS>
-                    <DPS versao="1.01" xmlns="http://www.sped.fazenda.gov.br/nfse">
+                    <DPS versao="1.02" xmlns="http://www.sped.fazenda.gov.br/nfse">
                         <infDPS Id="DPS355030821122233300018100001000000000000077">
                             <tpAmb>2</tpAmb>
                             <dhEmi>2026-09-15T10:15:00-03:00</dhEmi>
@@ -284,7 +284,7 @@ public final class NFSeSefinNacionalNFSeFixtures {
      */
     public static final String XML_MINIMA = """
             <?xml version="1.0" encoding="utf-8"?>
-            <NFSe versao="1.01" xmlns="http://www.sped.fazenda.gov.br/nfse">
+            <NFSe versao="1.02" xmlns="http://www.sped.fazenda.gov.br/nfse">
                 <infNFSe Id="NFS35057081211222333000181000000000005627011234567890">
                     <xLocEmi>Barueri</xLocEmi>
                     <xLocPrestacao>Barueri</xLocPrestacao>
@@ -310,7 +310,7 @@ public final class NFSeSefinNacionalNFSeFixtures {
                     <valores>
                         <vLiq>1500.00</vLiq>
                     </valores>
-                    <DPS versao="1.01" xmlns="http://www.sped.fazenda.gov.br/nfse">
+                    <DPS versao="1.02" xmlns="http://www.sped.fazenda.gov.br/nfse">
                         <infDPS Id="DPS350570821122233300018100005000000000000056">
                             <tpAmb>1</tpAmb>
                             <dhEmi>2027-01-15T08:59:00-03:00</dhEmi>

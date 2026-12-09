@@ -17,7 +17,7 @@ public class NFSeSefinNacionalPedRegEvt {
     protected NFSeSefinNacionalInfPedReg infPedReg;
     @Element(name = "Signature", required = false)
     protected SignatureType signature;
-    @Attribute(name = "versao", empty = "1.01")
+    @Attribute(name = "versao", empty = "1.02")
     protected String versao;
 
 

@@ -16,7 +16,8 @@ public class NFSeSefinNacionalInfoValores {
     protected NFSeSefinNacionalVDescCondIncond valoresDescontosCondicionadosIncondicionados;
     @Element(name="vAjusteBC", required = false)
     protected NFSeSefinNacionalInfoAjusteBC valoresAjusteBaseCalculo;
-    @Element(name="trib")
+    // opcional no XSD 1.02 (obrigatório até o 1.01)
+    @Element(name="trib", required = false)
     protected NFSeSefinNacionalInfoTributacao tributos;
 
     /**

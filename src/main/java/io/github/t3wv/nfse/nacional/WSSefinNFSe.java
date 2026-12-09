@@ -24,8 +24,8 @@ import java.util.stream.Collectors;
 
 public class WSSefinNFSe implements NFSeLogger {
 
-    /** XSD da DPS validado antes do envio: produção restrita de 20/10/2026, leiaute da NT SE/CGNFS-e 009 */
-    public static final String XSD_DPS = "NFSeNacional_nfse-esquemas_xsd-v1-01-20261124/DPS_v1.01.xsd";
+    /** XSD da DPS validado antes do envio: leiaute 1.02 (NT SE/CGNFS-e 009), pacote oficial de 08/12/2026 */
+    public static final String XSD_DPS = "NFSeNacional_nfse-esquemas_xsd-v1-02-20261208/DPS_v1.02.xsd";
 
     public static final String URL_BASE_PRODUCAO = "https://sefin.nfse.gov.br/sefinnacional";
     public static final String URL_BASE_HOMOLOGACAO = "https://sefin.producaorestrita.nfse.gov.br/sefinnacional";

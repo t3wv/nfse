@@ -12,10 +12,11 @@ import java.math.BigDecimal;
 public class NFSeSefinNacionalInfoIBSCBSCondominioDesconto {
     @Element(name = "tpDesconto")
     protected NFSeSefinNacionalInfoIBSCBSCondominioTipoDesconto tpDesconto;
-    @Element(name = "vDesconto")
-    protected BigDecimal vDesconto;
+    // XSD 1.02 de 08/12/2026: xTpDesconto vem antes de vDesconto (no XSD de produção restrita de 24/11 era o inverso)
     @Element(name = "xTpDesconto")
     protected String xTpDesconto;
+    @Element(name = "vDesconto")
+    protected BigDecimal vDesconto;
 
     public NFSeSefinNacionalInfoIBSCBSCondominioTipoDesconto getTpDesconto() {
         return tpDesconto;
