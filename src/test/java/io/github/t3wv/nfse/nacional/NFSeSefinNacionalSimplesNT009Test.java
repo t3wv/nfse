@@ -24,7 +24,7 @@ public class NFSeSefinNacionalSimplesNT009Test {
 
     @Test
     public void dpsSemOsCamposDoSimplesContinuaValidaNoXsdAtual() throws Exception {
-        Assertions.assertEquals(List.of(), errosExcetoAssinatura(dpsSimples().toXml()));
+        Assertions.assertEquals(List.of(), errosXsd(dpsSimples().toXml()));
     }
 
     @Test
@@ -59,7 +59,7 @@ public class NFSeSefinNacionalSimplesNT009Test {
         dps.getInfDPS().getServicoPrestado().getCServ()
                 .setCodigoAtividadeSimplesNacional(NFSeSefinNacionalCServAtividadeSimplesNacional.SERVICOS_FATOR_R_ANEXO_III_OU_V);
 
-        final var erros = errosExcetoAssinatura(dps.toXml());
+        final var erros = errosXsd(dps.toXml());
 
         Assertions.assertFalse(erros.isEmpty());
         Assertions.assertTrue(erros.stream().allMatch(e -> e.contains("regApIBSCBSSN") || e.contains("cAtvSN")), String.join("\n", erros));
@@ -71,7 +71,7 @@ public class NFSeSefinNacionalSimplesNT009Test {
         dps.getInfDPS().getPrestador().getRegimeTributario()
                 .setOpSimplesNacional(NFSeSefinNacionalRegimeTributarioSituacaoSimplesNacional.OPTANTE_PENDENTE);
 
-        final var erros = errosExcetoAssinatura(dps.toXml());
+        final var erros = errosXsd(dps.toXml());
 
         Assertions.assertFalse(erros.isEmpty());
         Assertions.assertTrue(erros.stream().allMatch(e -> e.contains("'4'")), String.join("\n", erros));
@@ -179,9 +179,10 @@ public class NFSeSefinNacionalSimplesNT009Test {
         return dps;
     }
 
-    private static List<String> errosExcetoAssinatura(final String xml) throws Exception {
+    private static List<String> errosXsd(final String xml) throws Exception {
         final var xsd = NFSeSefinNacionalSimplesNT009Test.class.getClassLoader().getResource(WSSefinNFSe.XSD_DPS).toURI().toString();
         final var erros = new NFSeXmlValidator(new StreamSource(xsd)).validateAndGetErrors(xml).getLeft();
-        return erros.stream().filter(erro -> !erro.contains("Signature")).toList();
+        // ds:Signature é minOccurs=0 no TCDPS: a DPS sem assinatura não gera erro, então nenhum é descartado
+        return erros;
     }
 }

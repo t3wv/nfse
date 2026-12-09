@@ -16,7 +16,7 @@ import java.util.List;
 
 /**
  * DPS no leiaute da NT SE/CGNFS-e 009, release 2 (XSD de produção restrita de 24/11/2026), validada
- * contra o XSD oficial. O XML aqui não é assinado, então o único erro aceito é a falta do ds:Signature.
+ * contra o XSD oficial. O XML aqui não é assinado; o ds:Signature é opcional na DPS, então nenhum erro é descartado.
  */
 public class NFSeSefinNacionalDPSNT009Test {
 
@@ -25,7 +25,7 @@ public class NFSeSefinNacionalDPSNT009Test {
         final var dps = dpsBase();
         final var xml = dps.toXml();
 
-        Assertions.assertEquals(List.of(), errosExcetoAssinatura(xml));
+        Assertions.assertEquals(List.of(), errosXsd(xml));
         // finNFSe saiu do grupo IBSCBS para o infDPS, antes do cLocEmi
         Assertions.assertTrue(xml.indexOf("<finNFSe>0</finNFSe>") < xml.indexOf("<cLocEmi>"), xml);
         Assertions.assertEquals(1, xml.split("<finNFSe>", -1).length - 1, xml);
@@ -47,7 +47,7 @@ public class NFSeSefinNacionalDPSNT009Test {
         dps.getInfDPS().setIndDest(NFSeSefinNacionalInfoIBSCBSIndDest.TERCEIRO).setDest(dest);
         final var xml = dps.toXml();
 
-        Assertions.assertEquals(List.of(), errosExcetoAssinatura(xml));
+        Assertions.assertEquals(List.of(), errosXsd(xml));
         Assertions.assertTrue(xml.indexOf("<indDest>1</indDest>") < xml.indexOf("<dest>"), xml);
         Assertions.assertTrue(xml.indexOf("</dest>") < xml.indexOf("<serv>"), xml);
         Assertions.assertTrue(xml.indexOf("</dest>") < xml.indexOf("<IBSCBS>"), xml);
@@ -58,12 +58,12 @@ public class NFSeSefinNacionalDPSNT009Test {
     public void indDestNoGrupoIBSCBSOuAusenteERecusadoPeloXsdDoRelease2() throws Exception {
         final var semIndDest = dpsBase();
         semIndDest.getInfDPS().setIndDest(null);
-        Assertions.assertFalse(errosExcetoAssinatura(semIndDest.toXml()).isEmpty());
+        Assertions.assertFalse(errosXsd(semIndDest.toXml()).isEmpty());
 
         final var noIbsCbs = dpsBase();
         noIbsCbs.getInfDPS().setIndDest(null);
         noIbsCbs.getInfDPS().getInfoIBSCBS().setIndDest(NFSeSefinNacionalInfoIBSCBSIndDest.TOMADOR);
-        Assertions.assertFalse(errosExcetoAssinatura(noIbsCbs.toXml()).isEmpty());
+        Assertions.assertFalse(errosXsd(noIbsCbs.toXml()).isEmpty());
     }
 
     @Test
@@ -85,7 +85,7 @@ public class NFSeSefinNacionalDPSNT009Test {
                 .setvAjusteBCIBSCBSComExt(new BigDecimal("-5.00")));
         final var xml = dps.toXml();
 
-        Assertions.assertEquals(List.of(), errosExcetoAssinatura(xml));
+        Assertions.assertEquals(List.of(), errosXsd(xml));
         Assertions.assertFalse(xml.contains("vServMoeda"), xml);
         Assertions.assertTrue(xml.contains("<mdPrestacao>5</mdPrestacao>"), xml);
         Assertions.assertTrue(xml.contains("<vAjusteBCIBSCBSComExt>-5.00</vAjusteBCIBSCBSComExt>"), xml);
@@ -114,7 +114,7 @@ public class NFSeSefinNacionalDPSNT009Test {
                         .setxTpDesconto("Sem desconto"))));
         final var xml = dps.toXml();
 
-        Assertions.assertEquals(List.of(), errosExcetoAssinatura(xml));
+        Assertions.assertEquals(List.of(), errosXsd(xml));
         Assertions.assertFalse(xml.contains("class="), xml);
         final var lida = new NFSePersister().read(NFSeSefinNacionalDPS.class, xml);
         Assertions.assertEquals(NFSeSefinNacionalInfoIBSCBSCondominioTipoCobranca.CONDOMINIO_ORDINARIO,
@@ -132,7 +132,7 @@ public class NFSeSefinNacionalDPSNT009Test {
                 .setId("EVT123"));
         final var xml = dps.toXml();
 
-        Assertions.assertEquals(List.of(), errosExcetoAssinatura(xml));
+        Assertions.assertEquals(List.of(), errosXsd(xml));
         Assertions.assertTrue(xml.indexOf("</dtFim>") < xml.indexOf("<cMun>2919207</cMun>"), xml);
     }
 
@@ -162,7 +162,7 @@ public class NFSeSefinNacionalDPSNT009Test {
                 .setBensMoveis(List.of(new NFSeSefinNacionalInfoIBSCBSBensMoveis()
                         .setcNCMBemMovel("84713012").setxNCMBemMovel("Notebook").setQtdNCMBemMovel(1)));
 
-        Assertions.assertEquals(List.of(), errosExcetoAssinatura(dps.toXml()));
+        Assertions.assertEquals(List.of(), errosXsd(dps.toXml()));
     }
 
     @Test
@@ -240,7 +240,7 @@ public class NFSeSefinNacionalDPSNT009Test {
 
         Assertions.assertFalse(xml.contains("class="), xml);
         Assertions.assertFalse(xml.contains("<documentos"), xml);
-        Assertions.assertEquals(List.of(), errosExcetoAssinatura(xml));
+        Assertions.assertEquals(List.of(), errosXsd(xml));
     }
 
     private static NFSeSefinNacionalDPS dpsBase() {
@@ -290,9 +290,10 @@ public class NFSeSefinNacionalDPSNT009Test {
         return dps;
     }
 
-    private static List<String> errosExcetoAssinatura(final String xml) throws Exception {
+    private static List<String> errosXsd(final String xml) throws Exception {
         final var xsd = NFSeSefinNacionalDPSNT009Test.class.getClassLoader().getResource(WSSefinNFSe.XSD_DPS).toURI().toString();
         final var erros = new NFSeXmlValidator(new StreamSource(xsd)).validateAndGetErrors(xml).getLeft();
-        return erros.stream().filter(erro -> !erro.contains("Signature")).toList();
+        // ds:Signature é minOccurs=0 no TCDPS: a DPS sem assinatura não gera erro, então nenhum é descartado
+        return erros;
     }
 }
