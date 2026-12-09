@@ -73,6 +73,29 @@ class NFSeSefinNacionalLeiaute101LeituraTest {
     }
 
     @Test
+    void deveLerReembolsoRepasseRessarcimento() throws Exception {
+        final var xml = XML.replaceFirst("(?s)(</dest>\\s*<valores>)", """
+                $1
+                <gReeRepRes>
+                    <documentos>
+                        <dFeNacional>
+                            <tipoChaveDFe>1</tipoChaveDFe>
+                            <chaveDFe>35503082211222333000181000000000123326091234567891</chaveDFe>
+                        </dFeNacional>
+                        <dtEmiDoc>2026-09-01</dtEmiDoc>
+                        <dtCompDoc>2026-09-01</dtCompDoc>
+                        <tpReeRepRes>01</tpReeRepRes>
+                        <vlrReeRepRes>100.00</vlrReeRepRes>
+                    </documentos>
+                </gReeRepRes>""");
+        final var docs = ler(xml).getInfNFSe().getDPS().getInfDPS().getInfoIBSCBS().getValores().getgReeRepResLeiaute101();
+        Assertions.assertEquals(1, docs.size());
+        Assertions.assertEquals(NFSeSefinNacionalInfoIBSCBSTpReeRepRes.INTERMEDIACAO, docs.get(0).getTpReeRepRes());
+        Assertions.assertEquals(LocalDate.of(2026, 9, 1), docs.get(0).getDtCompDoc());
+        Assertions.assertInstanceOf(NFSeSefinNacionalInfoIBSCBSDocumentoDFe.class, docs.get(0).getDocumento());
+    }
+
+    @Test
     void deveLerImovelDoLeiaute101() throws Exception {
         final var xml = XML.replaceFirst("(?s)(</dest>)", """
                 $1

@@ -41,6 +41,18 @@ class NFSeSefinNacionalLeiaute102LeituraTest {
     }
 
     @Test
+    void deveGravarELerTipoDaChaveDoDFeNacional() throws Exception {
+        final var documento = new NFSeSefinNacionalInfoIBSCBSDocumentoDFe()
+                .setTipoChaveDFe(NFSeSefinNacionalInfoIBSCBSTipoChaveDFe.NFE)
+                .setChaveDFe("35261211222333000181550010000001231000001230");
+        final var writer = new java.io.StringWriter();
+        new NFSePersister().write(documento, writer);
+        Assertions.assertTrue(writer.toString().contains("<tipoChaveDFe>2</tipoChaveDFe>"), writer.toString());
+        final var lido = new NFSePersister().read(NFSeSefinNacionalInfoIBSCBSDocumentoDFe.class, writer.toString());
+        Assertions.assertEquals(NFSeSefinNacionalInfoIBSCBSTipoChaveDFe.NFE, lido.getTipoChaveDFe());
+    }
+
+    @Test
     void deveGravarDescontoDoCondominioNaOrdemDoXSD() throws Exception {
         final var desconto = new NFSeSefinNacionalInfoIBSCBSCondominioDesconto()
                 .setTpDesconto(NFSeSefinNacionalInfoIBSCBSCondominioTipoDesconto.values()[0])
