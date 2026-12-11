@@ -7,10 +7,10 @@ import java.math.BigDecimal;
 public class TpComExt {
 
     @Element(name = "mdPrestacao")
-    protected int mdPrestacao;
+    protected Integer mdPrestacao;
 
     @Element(name = "vincPrest")
-    protected int vincPrest;
+    protected Integer vincPrest;
 
     @Element(name = "tpMoeda")
     protected String tpMoeda;
@@ -22,13 +22,13 @@ public class TpComExt {
     protected BigDecimal vFatura;
 
     @Element(name = "mecAFComexP")
-    protected int mecAFComexP;
+    protected Integer mecAFComexP;
 
     @Element(name = "mecAFComexT")
-    protected int mecAFComexT;
+    protected Integer mecAFComexT;
 
     @Element(name = "movTempBens")
-    protected int movTempBens;
+    protected Integer movTempBens;
 
     @Element(name = "nDUIMP", required = false)
     protected String nDUIMP;
@@ -45,20 +45,20 @@ public class TpComExt {
     @Element(name = "vAjusteBCIBSCBSComE", required = false)
     protected BigDecimal vAjusteBCIBSCBSComE;
 
-    public int getMdPrestacao() {
+    public Integer getMdPrestacao() {
         return mdPrestacao;
     }
 
-    public TpComExt setMdPrestacao(int value) {
+    public TpComExt setMdPrestacao(Integer value) {
         this.mdPrestacao = value;
         return this;
     }
 
-    public int getVincPrest() {
+    public Integer getVincPrest() {
         return vincPrest;
     }
 
-    public TpComExt setVincPrest(int value) {
+    public TpComExt setVincPrest(Integer value) {
         this.vincPrest = value;
         return this;
     }
@@ -90,29 +90,29 @@ public class TpComExt {
         return this;
     }
 
-    public int getMecAFComexP() {
+    public Integer getMecAFComexP() {
         return mecAFComexP;
     }
 
-    public TpComExt setMecAFComexP(int value) {
+    public TpComExt setMecAFComexP(Integer value) {
         this.mecAFComexP = value;
         return this;
     }
 
-    public int getMecAFComexT() {
+    public Integer getMecAFComexT() {
         return mecAFComexT;
     }
 
-    public TpComExt setMecAFComexT(int value) {
+    public TpComExt setMecAFComexT(Integer value) {
         this.mecAFComexT = value;
         return this;
     }
 
-    public int getMovTempBens() {
+    public Integer getMovTempBens() {
         return movTempBens;
     }
 
-    public TpComExt setMovTempBens(int value) {
+    public TpComExt setMovTempBens(Integer value) {
         this.movTempBens = value;
         return this;
     }

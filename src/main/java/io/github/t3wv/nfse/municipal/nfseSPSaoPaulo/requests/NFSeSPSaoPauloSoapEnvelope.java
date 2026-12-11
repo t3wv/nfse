@@ -21,7 +21,11 @@ public class NFSeSPSaoPauloSoapEnvelope <T> {
     }
 
     public T getResponse() throws Exception {
-        return body != null ? body.getContent() : null;
+        final T content = body != null ? body.getContent() : null;
+        if (content == null) {
+            throw new Exception("Resposta SOAP sem conteúdo esperado (possível SOAP Fault ou resposta inesperada)!");
+        }
+        return content;
     }
 
     @Root(name = "Body", strict = false)
