@@ -26,7 +26,7 @@ public class TpDocAjusteBC {
     protected LocalDate dtCompDoc;
 
     @Element(name = "tpAjusteBC")
-    protected int tpAjusteBC;
+    protected Integer tpAjusteBC;
 
     @Element(name = "xTpAjusteBC", required = false)
     protected String xTpAjusteBC;
@@ -91,11 +91,11 @@ public class TpDocAjusteBC {
         return this;
     }
 
-    public int getTpAjusteBC() {
+    public Integer getTpAjusteBC() {
         return tpAjusteBC;
     }
 
-    public TpDocAjusteBC setTpAjusteBC(int value) {
+    public TpDocAjusteBC setTpAjusteBC(Integer value) {
         this.tpAjusteBC = value;
         return this;
     }

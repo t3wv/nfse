@@ -11,7 +11,7 @@ public class TpPgtoVinc {
     protected String idTransacao;
 
     @Element(name = "tpMeioPgto")
-    protected int tpMeioPgto;
+    protected Integer tpMeioPgto;
 
     @Element(name = "CNPJReceb")
     protected String CNPJReceb;
@@ -37,11 +37,11 @@ public class TpPgtoVinc {
         return this;
     }
 
-    public int getTpMeioPgto() {
+    public Integer getTpMeioPgto() {
         return tpMeioPgto;
     }
 
-    public TpPgtoVinc setTpMeioPgto(int value) {
+    public TpPgtoVinc setTpMeioPgto(Integer value) {
         this.tpMeioPgto = value;
         return this;
     }
