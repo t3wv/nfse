@@ -4,17 +4,17 @@ import org.simpleframework.xml.Element;
 
 public class TpDocFiscalOutro {
     @Element(name = "cMunDocFiscal")
-    protected int cMunDocFiscal;
+    protected Integer cMunDocFiscal;
     @Element(name = "nDocFiscal")
     protected String nDocFiscal;
     @Element(name = "xDocFiscal")
     protected String xDocFiscal;
 
-    public int getCMunDocFiscal() {
+    public Integer getCMunDocFiscal() {
         return cMunDocFiscal;
     }
 
-    public TpDocFiscalOutro setCMunDocFiscal(int value) {
+    public TpDocFiscalOutro setCMunDocFiscal(Integer value) {
         this.cMunDocFiscal = value;
         return this;
     }

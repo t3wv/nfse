@@ -5,17 +5,17 @@ import org.simpleframework.xml.Element;
 public class TpDFeNacional {
 
     @Element(name = "tipoChaveDFe")
-    protected int tipoChaveDFe;
+    protected Integer tipoChaveDFe;
     @Element(name = "xTipoChaveDFe")
     protected String xTipoChaveDFe;
     @Element(name = "chaveDFe")
     protected String chaveDFe;
 
-    public int getTipoChaveDFe() {
+    public Integer getTipoChaveDFe() {
         return tipoChaveDFe;
     }
 
-    public TpDFeNacional setTipoChaveDFe(int value) {
+    public TpDFeNacional setTipoChaveDFe(Integer value) {
         this.tipoChaveDFe = value;
         return this;
     }

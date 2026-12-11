@@ -20,7 +20,7 @@ public class TpDocumento {
     @Element(name = "dtCompDoc")
     protected LocalDate dtCompDoc;
     @Element(name = "tpReeRepRes")
-    protected int tpReeRepRes;
+    protected Integer tpReeRepRes;
     @Element(name = "xTpReeRepRes")
     protected String xTpReeRepRes;
     @Element(name = "vlrReeRepRes")
@@ -80,11 +80,11 @@ public class TpDocumento {
         return this;
     }
 
-    public int getTpReeRepRes() {
+    public Integer getTpReeRepRes() {
         return tpReeRepRes;
     }
 
-    public TpDocumento setTpReeRepRes(int value) {
+    public TpDocumento setTpReeRepRes(Integer value) {
         this.tpReeRepRes = value;
         return this;
     }
