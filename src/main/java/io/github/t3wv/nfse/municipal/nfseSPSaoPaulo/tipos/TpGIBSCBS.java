@@ -8,6 +8,8 @@ public class TpGIBSCBS {
     protected String cClassTrib;
     @Element(name = "gTribRegular", required = false)
     protected TpGTribRegular gTribRegular;
+    @Element(name = "gEstornoCred", required = false)
+    protected TpGEstornoCred gEstornoCred;
 
     public String getCClassTrib() {
         return cClassTrib;
@@ -24,6 +26,15 @@ public class TpGIBSCBS {
 
     public void setGTribRegular(TpGTribRegular value) {
         this.gTribRegular = value;
+    }
+
+    public TpGEstornoCred getGEstornoCred() {
+        return gEstornoCred;
+    }
+
+    public TpGIBSCBS setGEstornoCred(TpGEstornoCred value) {
+        this.gEstornoCred = value;
+        return this;
     }
 
 }

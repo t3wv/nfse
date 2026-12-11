@@ -24,6 +24,12 @@ public class TpIBSCBS {
     protected TpValores valores;
     @Element(name = "imovelobra", required = false)
     protected TpImovelObra imovelobra;
+    @Element(name = "indDoacao", required = false)
+    protected Boolean indDoacao;
+    @Element(name = "cPaisResult", required = false)
+    protected String cPaisResult;
+    @Element(name = "gPgtoVinc", required = false)
+    protected TpGPgtoVinc gPgtoVinc;
 
     public int getFinNFSe() {
         return finNFSe;
@@ -112,6 +118,34 @@ public class TpIBSCBS {
 
     public TpIBSCBS setImovelobra(TpImovelObra value) {
         this.imovelobra = value;
+        return this;
+    }
+
+
+    public Boolean isIndDoacao() {
+        return indDoacao;
+    }
+
+    public TpIBSCBS setIndDoacao(Boolean value) {
+        this.indDoacao = value;
+        return this;
+    }
+
+    public String getCPaisResult() {
+        return cPaisResult;
+    }
+
+    public TpIBSCBS setCPaisResult(String value) {
+        this.cPaisResult = value;
+        return this;
+    }
+
+    public TpGPgtoVinc getGPgtoVinc() {
+        return gPgtoVinc;
+    }
+
+    public TpIBSCBS setGPgtoVinc(TpGPgtoVinc value) {
+        this.gPgtoVinc = value;
         return this;
     }
 

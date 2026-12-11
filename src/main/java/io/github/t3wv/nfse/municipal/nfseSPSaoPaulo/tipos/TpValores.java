@@ -6,6 +6,10 @@ public class TpValores {
 
     @Element(name = "gReeRepRes", required = false)
     protected TpGrupoReeRepRes gReeRepRes;
+    @Element(name = "vAjusteBC", required = false)
+    protected TpGrupoDocAjusteBC vAjusteBC;
+    @Element(name = "comExt", required = false)
+    protected TpComExt comExt;
     @Element(name = "trib")
     protected TpTrib trib;
 
@@ -15,6 +19,24 @@ public class TpValores {
 
     public TpValores setGReeRepRes(TpGrupoReeRepRes value) {
         this.gReeRepRes = value;
+        return this;
+    }
+
+    public TpGrupoDocAjusteBC getVAjusteBC() {
+        return vAjusteBC;
+    }
+
+    public TpValores setVAjusteBC(TpGrupoDocAjusteBC value) {
+        this.vAjusteBC = value;
+        return this;
+    }
+
+    public TpComExt getComExt() {
+        return comExt;
+    }
+
+    public TpValores setComExt(TpComExt value) {
+        this.comExt = value;
         return this;
     }
 
