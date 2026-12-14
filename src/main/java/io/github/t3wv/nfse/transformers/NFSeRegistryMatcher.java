@@ -72,6 +72,7 @@ public class NFSeRegistryMatcher extends RegistryMatcher {
         super.bind(NFSeSefinNacionalInfoIBSCBSFinNFSe.class, new NFSeSefinNacionalInfoIBSCBSFinNFSeTransformer());
         super.bind(NFSeSefinNacionalInfDPSTipoNFSeDebito.class, new NFSeSefinNacionalInfDPSTipoNFSeDebitoTransformer());
         super.bind(NFSeSefinNacionalInfDPSTipoNFSeCredito.class, new NFSeSefinNacionalInfDPSTipoNFSeCreditoTransformer());
+        super.bind(NFSeSefinNacionalInfoIBSCBSMeioPagamento.class, new NFSeSefinNacionalInfoIBSCBSMeioPagamentoTransformer());
         super.bind(NFSeSefinNacionalInfoIBSCBSTpOper.class, new NFSeSefinNacionalInfoIBSCBSTpOperTransformer());
         super.bind(NFSeSefinNacionalInfoIBSCBSTpEnteGov.class, new NFSeSefinNacionalInfoIBSCBSTpEnteGovTransformer());
         super.bind(NFSeSefinNacionalInfoIBSCBSIndDest.class, new NFSeSefinNacionalInfoIBSCBSIndDestTransformer());

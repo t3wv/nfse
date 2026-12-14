@@ -110,7 +110,7 @@ public class NFSeSefinNacionalAjusteNT009Test {
         return dps;
     }
 
-    private static NFSeSefinNacionalDPS dpsRegular() {
+    static NFSeSefinNacionalDPS dpsRegular() {
         final var tomador = new NFSeSefinNacionalInfoPessoa().setCPF("12345678909");
         tomador.setNome("TOMADOR HOMOLOGACAO");
         tomador.setEndereco(new NFSeSefinNacionalEndereco()
@@ -157,7 +157,7 @@ public class NFSeSefinNacionalAjusteNT009Test {
         return dps;
     }
 
-    private static List<String> errosXsd(final String xml) throws Exception {
+    static List<String> errosXsd(final String xml) throws Exception {
         final var xsd = NFSeSefinNacionalAjusteNT009Test.class.getClassLoader().getResource(WSSefinNFSe.XSD_DPS).toURI().toString();
         // ds:Signature é minOccurs=0 no TCDPS: a DPS sem assinatura não gera erro, então nenhum é descartado
         return new NFSeXmlValidator(new StreamSource(xsd)).validateAndGetErrors(xml).getLeft();
