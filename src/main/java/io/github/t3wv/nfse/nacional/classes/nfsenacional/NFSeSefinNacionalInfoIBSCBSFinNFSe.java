@@ -1,10 +1,13 @@
 package io.github.t3wv.nfse.nacional.classes.nfsenacional;
 
 /**
- * Indicador da finalidade da emissão de NFS-e
+ * Indicador da finalidade da emissão de NFS-e. Crédito e débito são as notas de ajuste da NT SE/CGNFS-e 009 v1.02
+ * (item 2.2), que o XSD 1.02 de 08/12/2026 ainda não aceita.
  */
 public enum NFSeSefinNacionalInfoIBSCBSFinNFSe {
-    REGULAR("0", "NFS-e Regular");
+    REGULAR("0", "NFS-e Regular"),
+    CREDITO("1", "NFS-e de Crédito"),
+    DEBITO("2", "NFS-e de Débito");
 
     private final String codigo;
     private final String descricao;
