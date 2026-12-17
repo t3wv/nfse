@@ -41,12 +41,15 @@ final class DanfseServico {
      *
      * @param canvas área de desenho, usada para medir o texto
      * @param nota NFS-e
+     * @param removerQuebrasDeLinha true para trocar as quebras de linha da descrição por espaço
      * @return linhas da descrição
      */
-    static List<String> linhasDescricao(final DanfseCanvas canvas, final DanfseNota nota) {
+    static List<String> linhasDescricao(final DanfseCanvas canvas, final DanfseNota nota, final boolean removerQuebrasDeLinha) {
         final var servico = nota.dps().getServicoPrestado();
         final var descricao = servico == null || servico.getCServ() == null ? null : servico.getCServ().getDescricaoServico();
-        return canvas.quebrar(DanfseFormatador.ouTraco(DanfseFormatador.limitar(descricao, 1300)), LARGURA - 2 * RECUO, TAMANHO_CONTEUDO, false);
+        final var normalizada = removerQuebrasDeLinha ? DanfseFormatador.texto(descricao) : DanfseFormatador.textoComQuebras(descricao);
+        final var texto = normalizada.isEmpty() ? DanfseFormatador.SEM_INFORMACAO : DanfseFormatador.cortar(normalizada, 1300);
+        return canvas.quebrar(texto, LARGURA - 2 * RECUO, TAMANHO_CONTEUDO, false);
     }
 
     /**
@@ -98,7 +101,7 @@ final class DanfseServico {
 
     /**
      * Local como "Município / UF / País", com um traço no lugar de cada parte sem informação, como no DANFSe gerado pelo
-     * Sistema Nacional.
+     * Sistema Nacional. A exceção é o país de um município brasileiro: o XML só informa o país no exterior, então sai "BR".
      *
      * @param nome nome do município informado na NFS-e, ou null
      * @param codigoMunicipio código IBGE do município, ou null
@@ -110,6 +113,7 @@ final class DanfseServico {
         if (DanfseFormatador.texto(municipio).isEmpty() && DanfseFormatador.texto(pais).isEmpty()) {
             return DanfseFormatador.SEM_INFORMACAO;
         }
-        return DanfseFormatador.ouTraco(municipio) + " / " + DanfseFormatador.ouTraco(DanfseFormatador.uf(codigoMunicipio)) + " / " + DanfseFormatador.ouTraco(pais);
+        final var paisOuBrasil = DanfseFormatador.texto(pais).isEmpty() && !DanfseFormatador.texto(codigoMunicipio).isEmpty() ? "BR" : pais;
+        return DanfseFormatador.ouTraco(municipio) + " / " + DanfseFormatador.ouTraco(DanfseFormatador.uf(codigoMunicipio)) + " / " + DanfseFormatador.ouTraco(paisOuBrasil);
     }
 }

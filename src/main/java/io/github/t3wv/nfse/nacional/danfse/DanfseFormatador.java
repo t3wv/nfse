@@ -62,6 +62,20 @@ final class DanfseFormatador {
     }
 
     /**
+     * Normaliza o texto do XML como {@link #texto(String)}, mas linha a linha, mantendo as quebras de linha (\n, \r\n ou \r)
+     * como \n. Linhas em branco no início e no fim são removidas.
+     *
+     * @param texto texto do XML, ou null
+     * @return texto normalizado, ou string vazia
+     */
+    static String textoComQuebras(final String texto) {
+        if (texto == null) {
+            return "";
+        }
+        return Arrays.stream(texto.split("\r\n|\r|\n", -1)).map(DanfseFormatador::texto).collect(Collectors.joining("\n")).strip();
+    }
+
+    /**
      * @param texto texto já formatado, ou null
      * @return o texto, ou um traço quando vazio (nota 12)
      */
@@ -78,7 +92,17 @@ final class DanfseFormatador {
      * @return o texto inteiro, se couber, ou os primeiros {@code maximo - 3} caracteres seguidos de reticências
      */
     static String limitar(final String texto, final int maximo) {
-        final var normalizado = texto(texto);
+        return cortar(texto(texto), maximo);
+    }
+
+    /**
+     * Como {@link #limitar(String, int)}, para um texto já normalizado.
+     *
+     * @param normalizado texto já normalizado
+     * @param maximo quantidade máxima de caracteres, já contando as reticências
+     * @return o texto inteiro, se couber, ou os primeiros {@code maximo - 3} caracteres seguidos de reticências
+     */
+    static String cortar(final String normalizado, final int maximo) {
         if (normalizado.length() <= maximo) {
             return normalizado;
         }

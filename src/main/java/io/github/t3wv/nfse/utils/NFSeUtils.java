@@ -5,10 +5,8 @@ import io.github.t3wv.nfse.nacional.classes.nfsenacional.NFSeSefinNacionalInfDPS
 import io.github.t3wv.nfse.nacional.classes.nfsenacional.NFSeSefinNacionalPedRegEvt;
 import org.apache.commons.lang3.StringUtils;
 
-import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Base64;
@@ -228,7 +226,8 @@ public abstract class NFSeUtils {
     }
 
     /**
-     * Decodifica o XML da NFSe que esta compactado em GZip e codificado em Base64.
+     * Decodifica o XML da NFSe que esta compactado em GZip e codificado em Base64, sem alterar o conteudo (as quebras de linha
+     * sao mantidas, para nao invalidar as assinaturas).
      *
      * @param nfseXmlGZipB64 XML da NFSe compactado em GZip e codificado em Base64.
      * @return XML da NFSe decodificado.
@@ -236,15 +235,9 @@ public abstract class NFSeUtils {
      */
     public static String decodeXmlGZipB64(String nfseXmlGZipB64) throws IOException {
         final byte[] conteudo = Base64.getDecoder().decode(nfseXmlGZipB64);//java 8
+        // Le os bytes inteiros: as quebras de linha fazem parte do conteudo assinado (ex.: xDescServ)
         try (GZIPInputStream gis = new GZIPInputStream(new ByteArrayInputStream(conteudo))) {
-            try (BufferedReader bf = new BufferedReader(new InputStreamReader(gis, StandardCharsets.UTF_8))) {
-                StringBuilder outStr = new StringBuilder();
-                String line;
-                while ((line = bf.readLine()) != null) {
-                    outStr.append(line);
-                }
-                return outStr.toString();
-            }
+            return new String(gis.readAllBytes(), StandardCharsets.UTF_8);
         }
     }
 }

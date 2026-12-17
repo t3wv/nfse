@@ -169,9 +169,10 @@ class NFSeGeraDanfseTest {
         final var texto = DanfseFixtures.texto(gerador.gerar(DanfseFixtures.xml(DanfseFixtures.COMPLETA)));
         Assertions.assertTrue(texto.contains("01.01.01 / 001"));
         Assertions.assertTrue(texto.contains("1.1502.10.00"));
-        Assertions.assertTrue(texto.contains("São Paulo / SP / -"));
+        Assertions.assertTrue(texto.contains("São Paulo / SP / BR"), "município brasileiro sem país informado");
         Assertions.assertTrue(texto.contains("Desenvolvimento de programas de computador sob encomenda."));
-        Assertions.assertTrue(texto.contains("Desenvolvimento de módulo de faturamento conforme proposta comercial 2026/042. Inclui levantamento"));
+        Assertions.assertTrue(texto.contains("Desenvolvimento de módulo de faturamento conforme proposta comercial 2026/042." + System.lineSeparator() + "Inclui levantamento"),
+                "a descrição mantém as quebras de linha do XML, sem a indentação");
         Assertions.assertTrue(texto.contains("Estimativa"));
         Assertions.assertTrue(texto.contains("123456789012345678901234567890"));
         Assertions.assertTrue(texto.contains("Redução da BC em percentual"));
@@ -300,6 +301,17 @@ class NFSeGeraDanfseTest {
             final var resultado = new QRCodeReader().decode(new BinaryBitmap(new HybridBinarizer(fonte)));
             Assertions.assertEquals("https://www.nfse.gov.br/ConsultaPublica/?tpc=1&chave=" + CHAVE, resultado.getText());
         }
+    }
+
+    @Test
+    void deveManterAsQuebrasDeLinhaDaDescricaoPorPadrao() {
+        final var nfse = DanfseFixtures.nfse(DanfseFixtures.COMPLETA);
+        nfse.getInfNFSe().getDPS().getInfDPS().getServicoPrestado().getCServ().setDescricaoServico("Linha um\nLinha dois");
+
+        final var texto = DanfseFixtures.texto(gerador.gerar(nfse));
+        Assertions.assertTrue(texto.contains("Linha um" + System.lineSeparator() + "Linha dois"), texto);
+        final var juntas = DanfseFixtures.texto(gerador.gerar(nfse, new DanfseOpcoes().setRemoverQuebrasDeLinhaDescricao(true)));
+        Assertions.assertTrue(juntas.contains("Linha um Linha dois"), juntas);
     }
 
     @Test
