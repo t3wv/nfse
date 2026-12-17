@@ -8,6 +8,7 @@ public class DanfseOpcoes {
     private boolean canhoto = true;
     private DanfseSituacao situacao = DanfseSituacao.NORMAL;
     private Float margemSegurancaCm;
+    private boolean removerQuebrasDeLinhaDescricao;
 
     /** Margem de segurança sugerida para impressoras que cortam o texto, parecida com a da DANFE. */
     public static final Float MARGEM_SEGURANCA_SUGERIDA_CM = 0.70f;
@@ -71,6 +72,26 @@ public class DanfseOpcoes {
             throw new IllegalArgumentException("A margem de segurança deve estar entre 0 e 3 cm");
         }
         this.margemSegurancaCm = margemSegurancaCm;
+        return this;
+    }
+
+    /**
+     * @return true se as quebras de linha da descrição do serviço são trocadas por espaço
+     */
+    public boolean isRemoverQuebrasDeLinhaDescricao() {
+        return removerQuebrasDeLinhaDescricao;
+    }
+
+    /**
+     * Define se as quebras de linha da descrição do serviço (xDescServ) são trocadas por espaço, como no DANFSe gerado pelo
+     * Sistema Nacional. Por padrão (false) as quebras são mantidas: cada linha da descrição começa numa nova linha do DANFSe,
+     * como está no XML. O limite de 1300 caracteres vale para a descrição inteira nos dois casos.
+     *
+     * @param removerQuebrasDeLinhaDescricao true para juntar as linhas da descrição, false para mantê-las
+     * @return as próprias opções
+     */
+    public DanfseOpcoes setRemoverQuebrasDeLinhaDescricao(final boolean removerQuebrasDeLinhaDescricao) {
+        this.removerQuebrasDeLinhaDescricao = removerQuebrasDeLinhaDescricao;
         return this;
     }
 }

@@ -171,7 +171,7 @@ public class NFSeGeraDanfse {
                     - DanfseTributos.altura(nota) - DanfseRodape.ALTURA_TITULO;
             final var largura = LARGURA - 2 * RECUO;
             final var totais = DanfseRodape.linhas(canvas, DanfseRodape.totaisAproximados(nota));
-            List<String> descricao = DanfseServico.linhasDescricao(canvas, nota);
+            List<String> descricao = DanfseServico.linhasDescricao(canvas, nota, opcoes.isRemoverQuebrasDeLinhaDescricao());
             List<String> informacoes = DanfseRodape.linhas(canvas, DanfseRodape.informacoes(nota));
             while (DanfseServico.alturaDescricao(canvas, descricao.size()) + DanfseRodape.alturaInformacoes(canvas, informacoes.size() + totais.size()) > disponivel
                     && (descricao.size() > 1 || informacoes.size() > 1)) {

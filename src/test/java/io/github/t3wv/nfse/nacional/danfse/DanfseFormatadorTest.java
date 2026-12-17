@@ -20,6 +20,12 @@ class DanfseFormatadorTest {
     }
 
     @Test
+    void deveNormalizarCadaLinhaMantendoAsQuebras() {
+        Assertions.assertEquals("", DanfseFormatador.textoComQuebras(null));
+        Assertions.assertEquals("Filme: X\n\nSalas:\n01", DanfseFormatador.textoComQuebras("\n  Filme:\tX  \r\n\r\nSalas: \r01\n  "));
+    }
+
+    @Test
     void deveUsarTracoNosCamposSemInformacao() {
         Assertions.assertEquals("-", DanfseFormatador.ouTraco(null));
         Assertions.assertEquals("-", DanfseFormatador.ouTraco("   "));
