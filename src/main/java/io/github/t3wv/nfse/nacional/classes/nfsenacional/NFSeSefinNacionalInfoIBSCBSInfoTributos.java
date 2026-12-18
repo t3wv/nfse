@@ -16,6 +16,10 @@ public class NFSeSefinNacionalInfoIBSCBSInfoTributos {
     protected String cClassTrib;
     @Element(name = "gIBSCBS", required = false)
     protected NFSeSefinNacionalInfoIBSCBSInfoTributosGIBSCBS gIBSCBS;
+    // NT 009 v1.02, item 2.2: trib/gIBSCBSAjuste. A planilha de leiaute do Anexo VI o põe dentro do gIBSCBS, mas
+    // os cClassTrib das notas de ajuste não têm alíquota (sem gIBSCBS); fica a posição do texto da NT até o XSD sair.
+    @Element(name = "gIBSCBSAjuste", required = false)
+    protected NFSeSefinNacionalInfoIBSCBSAjuste gIBSCBSAjuste;
 
     /**
      * Código de Situação Tributária do IBS e da CBS
@@ -62,12 +66,32 @@ public class NFSeSefinNacionalInfoIBSCBSInfoTributos {
         return this;
     }
 
+    /**
+     * @return valores de IBS e de CBS da NFS-e de ajuste (gIBSCBSAjuste)
+     */
+    public NFSeSefinNacionalInfoIBSCBSAjuste getgIBSCBSAjuste() {
+        return gIBSCBSAjuste;
+    }
+
+    /**
+     * Valores de IBS e de CBS da NFS-e de ajuste (NT SE/CGNFS-e 009 v1.02, item 2.2): só com tpNFSeDebito 01, 02,
+     * 03 ou 05 ou tpNFSeCredito 05. Ainda não consta do XSD 1.02 de 08/12/2026.
+     *
+     * @param gIBSCBSAjuste valores do ajuste
+     * @return NFSeSefinNacionalInfoIBSCBSInfoTributos
+     */
+    public NFSeSefinNacionalInfoIBSCBSInfoTributos setgIBSCBSAjuste(NFSeSefinNacionalInfoIBSCBSAjuste gIBSCBSAjuste) {
+        this.gIBSCBSAjuste = gIBSCBSAjuste;
+        return this;
+    }
+
     @Override
     public String toString() {
         return "NFSeSefinNacionalInfoIBSCBSInfoTributos{" +
                 "CST='" + CST + '\'' +
                 ", cClassTrib='" + cClassTrib + '\'' +
                 ", gIBSCBS=" + gIBSCBS +
+                ", gIBSCBSAjuste=" + gIBSCBSAjuste +
                 '}';
     }
 }

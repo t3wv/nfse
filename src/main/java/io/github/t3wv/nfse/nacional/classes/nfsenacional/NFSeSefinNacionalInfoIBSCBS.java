@@ -18,6 +18,9 @@ public class NFSeSefinNacionalInfoIBSCBS {
     protected Boolean indFinal;
     @Element(name="cIndOp", required = false)
     protected String cIndOp;
+    // indZFMALC, indDoacao e gPgtoVinc: NT 009 v1.02 (Anexo VI), ainda fora do XSD 1.02 de 08/12/2026; posição conforme a NT.
+    @Element(name="indZFMALC", required = false)
+    protected Boolean indZFMALC;
     @Element(name="tpOper", required = false)
     protected NFSeSefinNacionalInfoIBSCBSTpOper tpOper;
     // ArrayList, e nao List: com o tipo declarado diferente do objeto, o persister grava o atributo "class", que o XSD recusa
@@ -25,6 +28,8 @@ public class NFSeSefinNacionalInfoIBSCBS {
     protected ArrayList<String> gRefNFSe;
     @Element(name="tpEnteGov", required = false)
     protected NFSeSefinNacionalInfoIBSCBSTpEnteGov tpEnteGov;
+    @Element(name="indDoacao", required = false)
+    protected Boolean indDoacao;
     // Até o release 1 da NT 009 indDest e dest ficavam aqui; desde o release 2 (XSD de 24/11/2026)
     // ficam em infDPS. Os campos ficam só para ler NFS-e anteriores: o XSD atual recusa a DPS que os
     // trouxer neste grupo.
@@ -42,6 +47,8 @@ public class NFSeSefinNacionalInfoIBSCBS {
     protected NFSeSefinNacionalInfoIBSCBSCondominios condominios;
     @Element(name="valores")
     protected NFSeSefinNacionalInfoIBSCBSInfoValoresIBSCBS valores;
+    @ElementList(name="gPgtoVinc", entry = "pgto", required = false)
+    protected ArrayList<NFSeSefinNacionalInfoIBSCBSPagamentoVinculado> gPgtoVinc;
 
 
 
@@ -254,19 +261,79 @@ public class NFSeSefinNacionalInfoIBSCBS {
         return this;
     }
 
+    /**
+     * @return se a operação tem alíquota zero de CBS na ZFM/ALC (indZFMALC)
+     */
+    public Boolean getIndZFMALC() {
+        return indZFMALC;
+    }
+
+    /**
+     * Operação de fornecimento favorecida com alíquota zero de CBS (arts. 451 e 466 da LC 214/2025), só para os
+     * cIndOp listados no Anexo VI da NT SE/CGNFS-e 009 v1.02. Ainda não consta do XSD 1.02 de 08/12/2026.
+     *
+     * @param indZFMALC true = 1 (sim), false = 0 (não)
+     * @return NFSeSefinNacionalInfoIBSCBS
+     */
+    public NFSeSefinNacionalInfoIBSCBS setIndZFMALC(Boolean indZFMALC) {
+        this.indZFMALC = indZFMALC;
+        return this;
+    }
+
+    /**
+     * @return se é uma operação de doação (indDoacao)
+     */
+    public Boolean getIndDoacao() {
+        return indDoacao;
+    }
+
+    /**
+     * Operação de doação sem contraprestação (Anexo VI da NT SE/CGNFS-e 009 v1.02); na doação com contraprestação o
+     * campo não é informado. Ainda não consta do XSD 1.02 de 08/12/2026.
+     *
+     * @param indDoacao true = 1
+     * @return NFSeSefinNacionalInfoIBSCBS
+     */
+    public NFSeSefinNacionalInfoIBSCBS setIndDoacao(Boolean indDoacao) {
+        this.indDoacao = indDoacao;
+        return this;
+    }
+
+    /**
+     * @return pagamentos vinculados à NFS-e (gPgtoVinc)
+     */
+    public List<NFSeSefinNacionalInfoIBSCBSPagamentoVinculado> getgPgtoVinc() {
+        return gPgtoVinc;
+    }
+
+    /**
+     * Pagamentos vinculados à NFS-e, até 99 (NT SE/CGNFS-e 009 v1.02, item 2.8). Ainda não consta do XSD 1.02 de 08/12/2026.
+     *
+     * @param gPgtoVinc pagamentos
+     * @return NFSeSefinNacionalInfoIBSCBS
+     */
+    public NFSeSefinNacionalInfoIBSCBS setgPgtoVinc(List<NFSeSefinNacionalInfoIBSCBSPagamentoVinculado> gPgtoVinc) {
+        // Lista vazia vira null: <gPgtoVinc/> sem pgto não vale (1-99).
+        this.gPgtoVinc = gPgtoVinc == null || gPgtoVinc.isEmpty() ? null : new ArrayList<>(gPgtoVinc);
+        return this;
+    }
+
     @Override
     public String toString() {
         return "NFSeSefinNacionalInfoIBSCBS{" +
                 "indFinal=" + indFinal +
                 ", cIndOp='" + cIndOp + '\'' +
+                ", indZFMALC=" + indZFMALC +
                 ", tpOper=" + tpOper +
                 ", gRefNFSe='" + gRefNFSe + '\'' +
                 ", tpEnteGov=" + tpEnteGov +
+                ", indDoacao=" + indDoacao +
                 ", indDest=" + indDest +
                 ", dest=" + dest +
                 ", imovel=" + imovel +
                 ", bensMoveis=" + bensMoveis +
                 ", valores=" + valores +
+                ", gPgtoVinc=" + gPgtoVinc +
                 '}';
     }
 }

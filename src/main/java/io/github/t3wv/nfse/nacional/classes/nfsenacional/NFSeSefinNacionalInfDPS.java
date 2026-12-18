@@ -31,6 +31,11 @@ public class NFSeSefinNacionalInfDPS {
     // padrão é REGULAR, toda DPS nova sai com finNFSe.
     @Element(name = "finNFSe", required = false)
     protected NFSeSefinNacionalInfoIBSCBSFinNFSe finalidade = NFSeSefinNacionalInfoIBSCBSFinNFSe.REGULAR;
+    // NT 009 v1.02, item 2.2 (notas de ajuste): ainda fora do XSD 1.02 de 08/12/2026; posição conforme a NT.
+    @Element(name = "tpNFSeDebito", required = false)
+    protected NFSeSefinNacionalInfDPSTipoNFSeDebito tipoNFSeDebito;
+    @Element(name = "tpNFSeCredito", required = false)
+    protected NFSeSefinNacionalInfDPSTipoNFSeCredito tipoNFSeCredito;
     @Element(name = "chNFSeRej", required = false)
     protected String chaveNFSeRejeitada;
     @Element(name = "cLocEmi")
@@ -51,9 +56,11 @@ public class NFSeSefinNacionalInfDPS {
     protected NFSeSefinNacionalInfoIBSCBSInfoDest dest;
     @Element(name = "interm", required = false)
     protected NFSeSefinNacionalInfoPessoa intermediario;
-    @Element(name = "serv")
+    // serv e valores são 0-1 no Anexo VI da NT 009 v1.02: as notas de ajuste de débito 01, 02, 03 e 05 e de
+    // crédito 05 não os informam. O XSD 1.02 ainda os exige, e é ele que recusa a DPS regular sem eles.
+    @Element(name = "serv", required = false)
     protected NFSeSefinNacionalServ servicoPrestado;
-    @Element(name = "valores")
+    @Element(name = "valores", required = false)
     protected NFSeSefinNacionalInfoValores valores;
     @Element(name = "IBSCBS", required = false)
     protected NFSeSefinNacionalInfoIBSCBS infoIBSCBS;
@@ -203,6 +210,44 @@ public class NFSeSefinNacionalInfDPS {
      */
     public NFSeSefinNacionalInfDPS setFinalidade(NFSeSefinNacionalInfoIBSCBSFinNFSe finalidade) {
         this.finalidade = finalidade;
+        return this;
+    }
+
+    /**
+     * @return tipo da NFS-e de ajuste de débito (tpNFSeDebito), informado só com finNFSe = 2
+     */
+    public NFSeSefinNacionalInfDPSTipoNFSeDebito getTipoNFSeDebito() {
+        return tipoNFSeDebito;
+    }
+
+    /**
+     * Tipo da NFS-e de ajuste de débito (NT SE/CGNFS-e 009 v1.02, item 2.2). Obrigatório quando a finalidade é
+     * {@link NFSeSefinNacionalInfoIBSCBSFinNFSe#DEBITO}. Ainda não consta do XSD 1.02 de 08/12/2026.
+     *
+     * @param tipoNFSeDebito tipo da NFS-e de débito
+     * @return NFSeSefinNacionalInfDPS
+     */
+    public NFSeSefinNacionalInfDPS setTipoNFSeDebito(NFSeSefinNacionalInfDPSTipoNFSeDebito tipoNFSeDebito) {
+        this.tipoNFSeDebito = tipoNFSeDebito;
+        return this;
+    }
+
+    /**
+     * @return tipo da NFS-e de ajuste de crédito (tpNFSeCredito), informado só com finNFSe = 1
+     */
+    public NFSeSefinNacionalInfDPSTipoNFSeCredito getTipoNFSeCredito() {
+        return tipoNFSeCredito;
+    }
+
+    /**
+     * Tipo da NFS-e de ajuste de crédito (NT SE/CGNFS-e 009 v1.02, item 2.2). Obrigatório quando a finalidade é
+     * {@link NFSeSefinNacionalInfoIBSCBSFinNFSe#CREDITO}. Ainda não consta do XSD 1.02 de 08/12/2026.
+     *
+     * @param tipoNFSeCredito tipo da NFS-e de crédito
+     * @return NFSeSefinNacionalInfDPS
+     */
+    public NFSeSefinNacionalInfDPS setTipoNFSeCredito(NFSeSefinNacionalInfDPSTipoNFSeCredito tipoNFSeCredito) {
+        this.tipoNFSeCredito = tipoNFSeCredito;
         return this;
     }
 
